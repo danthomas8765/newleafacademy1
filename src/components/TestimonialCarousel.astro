@@ -3,9 +3,9 @@
 ---
 <div class="carousel-container">
 	<div class="testimonial-track">
-		<div class="testimonial-slide">
+		<div class="testimonial-slide is-active">
 			<p>"During my GCSEs Dan was an absolute life-saver! I was really struggling with my physics at GCSE level however once Dan came along I started to understand the content more and even delve into more information my teacher hadn’t introduced me to. Without him I really struggled with physics and couldn’t get my head round it however over time he helped me grasp the idea of physics and the content within, eventually resulting to my 9-9 in physics. He’s an amazing tutor and such a lovely person we always 
-			have great conversations alongside my learning! I can’t wait to continue working with him at a levels I couldn’t recommend him anymore!"</p>
+			have great conversations alongside my learning! I can’t wait to continue working with him through my A levels I couldn’t recommend him anymore!"</p>
 			<p class="author">Evan C. - GCSE Student</p>
 		</div>
 		<div class="testimonial-slide">
@@ -60,14 +60,15 @@
 			<p class="author">Joanna D. - Parent of a GCSE Student</p>
 		</div>
 </div>
-<div class="carousel-nav">
-	<button id="prevBtn" class="carousel-button">‹</button>
-	<button id="nextBtn" class="carousel-button">›</button>
-</div>
+	<div class="carousel-nav">
+		<button id="prevBtn" class="carousel-button" type="button" aria-label="Previous testimonial">‹</button>
+		<button id="nextBtn" class="carousel-button" type="button" aria-label="Next testimonial">›</button>
+	</div>
 </div>
 <style>
-	/* --- Carousel Styles --- */
 	.carousel-container {
+		--slide-w: min(600px, calc(100vw - 3rem));
+		--slide-gap: 20px;
 		width: 100%;
 		margin: 2em 0;
 		overflow: hidden;
@@ -77,31 +78,37 @@
 	.testimonial-track {
 		display: flex;
 		align-items: center;
+		width: 100%;
+		/* Pre-center slide 0 in pure CSS before JS runs so there is no horizontal jump */
+		transform: translateX(calc(50% - (var(--slide-w) + var(--slide-gap)) / 2));
+		will-change: transform;
 	}
 
 	.testimonial-slide {
-		flex: 0 0 auto;
-		width: auto;
-		max-width: 600px;
+		flex: 0 0 var(--slide-w);
+		width: var(--slide-w);
 		padding: 1.5em;
 		text-align: center;
 		border: 1px solid #ddd;
 		border-radius: 8px;
-		margin: 0 10px;
+		margin: 0 calc(var(--slide-gap) / 2);
 		box-sizing: border-box;
-		background-color: #ffffffff;
+		background-color: #ffffff;
 		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	}
+
+	.carousel-container.is-ready .testimonial-slide {
 		transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
 	}
-	
+
 	.testimonial-slide.is-active {
 		transform: scale(1);
 		opacity: 1;
 		box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 	}
-	
+
 	.testimonial-slide:not(.is-active) {
-		transform: scale(0.8);
+		transform: scale(0.85);
 		opacity: 0.6;
 	}
 
@@ -131,86 +138,67 @@
 		width: 45px;
 		height: 45px;
 		margin: 0 10px;
-		transition: all 0.3s ease;
+		transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 	}
-	
+
 	.carousel-button:hover {
 		background-color: var(--accent-pop);
 		color: white;
 		transform: translateY(-2px);
 	}
-
-	.carousel-button:active {
-		transform: translateY(-1px) scale(0.98);
-	}
-
-	/* --- Tablet Responsive Styles --- */
-	@media (max-width: 768px) {
-		.testimonial-slide {
-			max-width: 80%;
-			margin: 0 10px;
-		}
-	}
-
-	/* --- Mobile Responsive Styles --- */
-	@media (max-width: 480px) {
-		.carousel-container {
-			padding: 0;
-		}
-		.testimonial-slide {
-			max-width: 90%;
-			margin: 0 5px;
-		}
-	}
 </style>
 
 <script is:inline>
-document.addEventListener('DOMContentLoaded', () => {
-	const track = document.querySelector('.testimonial-track');
-	if (!track) return;
-
+(() => {
 	const container = document.querySelector('.carousel-container');
+	const track = container?.querySelector('.testimonial-track');
+	if (!container || !track) return;
+
 	const prevButton = document.getElementById('prevBtn');
 	const nextButton = document.getElementById('nextBtn');
-	
+
 	let slides = Array.from(track.children);
 	const slideCount = slides.length;
-	let currentIndex = 1; // Start on the first "real" slide
+	let currentIndex = 1;
 	let isTransitioning = false;
 	let autoPlayInterval;
 
-	// Clone first and last slides for infinite loop effect
-	track.insertBefore(slides[slideCount - 1].cloneNode(true), slides[0]);
-	track.appendChild(slides[0].cloneNode(true));
+	const firstClone = slides[0].cloneNode(true);
+	firstClone.classList.remove('is-active');
+	const lastClone = slides[slideCount - 1].cloneNode(true);
+	lastClone.classList.remove('is-active');
+
+	track.insertBefore(lastClone, slides[0]);
+	track.appendChild(firstClone);
 	slides = Array.from(track.children);
 
 	const updateSlidePosition = (instant = false) => {
 		const currentSlide = slides[currentIndex];
-		const containerWidth = container.offsetWidth;
-		const slideWidth = currentSlide.offsetWidth;
-		const slideMargin = parseInt(window.getComputedStyle(currentSlide).marginLeft) * 2;
-		const offset = - (currentIndex * (slideWidth + slideMargin)) + (containerWidth / 2) - ((slideWidth + slideMargin) / 2) ;
+		const containerWidth = container.clientWidth;
+		const style = window.getComputedStyle(currentSlide);
+		const slideSpan = currentSlide.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+		const offset = -(currentIndex * slideSpan) + (containerWidth - slideSpan) / 2;
 
-		if (instant) {
-			track.style.transition = 'none';
-		} else {
-			track.style.transition = 'transform 0.5s ease-in-out';
-		}
-		track.style.transform = `translateX(${offset}px)`;
+		track.style.transition = instant ? 'none' : 'transform 0.5s ease-in-out';
+		track.style.transform = `translate3d(${offset}px, 0, 0)`;
 
 		slides.forEach((slide, index) => {
 			slide.classList.toggle('is-active', index === currentIndex);
 		});
 	};
 
+	updateSlidePosition(true);
+	requestAnimationFrame(() => container.classList.add('is-ready'));
+
 	const moveTo = (index) => {
 		if (isTransitioning) return;
 		isTransitioning = true;
 		currentIndex = index;
-		updateSlidePosition();
+		updateSlidePosition(false);
 	};
 
-	track.addEventListener('transitionend', () => {
+	track.addEventListener('transitionend', (e) => {
+		if (e.target !== track) return;
 		if (currentIndex === 0) {
 			currentIndex = slideCount;
 			updateSlidePosition(true);
@@ -226,42 +214,26 @@ document.addEventListener('DOMContentLoaded', () => {
 		autoPlayInterval = setInterval(() => moveTo(currentIndex + 1), 10000);
 	};
 
-	nextButton.addEventListener('click', () => {
-		moveTo(currentIndex + 1);
-		startAutoPlay();
-	});
+	nextButton?.addEventListener('click', () => { moveTo(currentIndex + 1); startAutoPlay(); });
+	prevButton?.addEventListener('click', () => { moveTo(currentIndex - 1); startAutoPlay(); });
 
-	prevButton.addEventListener('click', () => {
-		moveTo(currentIndex - 1);
-		startAutoPlay();
-	});
-	
 	let touchStartX = 0;
-	container.addEventListener('touchstart', e => {
+	container.addEventListener('touchstart', (e) => {
 		touchStartX = e.touches[0].clientX;
 		clearInterval(autoPlayInterval);
 	}, { passive: true });
 
-	container.addEventListener('touchend', e => {
-		const touchEndX = e.changedTouches[0].clientX;
-		if (touchStartX - touchEndX > 50) {
-			moveTo(currentIndex + 1);
-		} else if (touchStartX - touchEndX < -50) {
-			moveTo(currentIndex - 1);
-		}
+	container.addEventListener('touchend', (e) => {
+		const diff = touchStartX - e.changedTouches[0].clientX;
+		if (Math.abs(diff) > 50) moveTo(currentIndex + (diff > 0 ? 1 : -1));
 		startAutoPlay();
 	});
-	
+
 	container.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
 	container.addEventListener('mouseleave', startAutoPlay);
+	window.addEventListener('resize', () => updateSlidePosition(true));
+	document.fonts?.ready?.then(() => updateSlidePosition(true));
 
-	// Initial setup
-	updateSlidePosition(true);
 	startAutoPlay();
-
-	// Recalculate on resize
-	window.addEventListener('resize', () => {
-		updateSlidePosition(true);
-	});
-});
+})();
 </script>

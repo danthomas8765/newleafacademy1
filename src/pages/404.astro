@@ -1,0 +1,23 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<BaseHead title="Page Not Found | New Leaf Academy" noindex={true} />
+	</head>
+	<body>
+		<Header />
+		<main style="max-width: 640px; margin: 3em auto; padding: 0 1em;">
+			<div style="background: white; color: var(--accent); padding: 2.5em 2em; border-radius: 12px; text-align: center; box-shadow: var(--card-shadow);">
+				<h1>Page Not Found</h1>
+				<p>Sorry, that page has moved or doesn't exist.</p>
+				<a href="/" style="display: inline-block; margin-top: 1em; padding: 0.85em 1.75em; background: var(--accent-pop); color: white; border-radius: 8px; font-weight: bold;">Back to Home</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
