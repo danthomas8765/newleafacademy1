@@ -37,7 +37,7 @@ import logoImage from '../assets/logo.svg';
 					</h1>
 				</div>
 				<p class="sub-tagline">
-					Unlock potential with expert online tutoring. 🎓 Personalized, confidence-building tuition in Maths, English, Science, & more, from KS3 to A-level.
+					Unlock potential with focused online tutoring. 🎓 Personalized, confidence-building tuition in Maths, Science, & more, from KS3 to A-level.
 				</p>
 				<a href="/consultations/" class="cta-button">
 					Book your free consultation and taster session now!
@@ -219,10 +219,8 @@ import logoImage from '../assets/logo.svg';
 		margin-top: 5em;
 		animation: bounce 5s infinite;
 		color: var(--accent);
-		/* --- NEW CODE START --- */
 		display: block;
-		margin: -0.5em auto 0; /* Center the arrow horizontally */
-		/* --- NEW CODE END --- */
+		margin: -0.5em auto 0;
 	}
 
 	@keyframes bounce {
@@ -242,7 +240,6 @@ import logoImage from '../assets/logo.svg';
 		.scroll-prompt {
 			display: none;
 		}
-		
 	}
 	
 	@media (max-width: 600px) {
@@ -253,13 +250,12 @@ import logoImage from '../assets/logo.svg';
 		.tagline {
 			text-align: center;
 		}
-		/* Add this inside your @media (max-width: 600px) block or create a new one */
+	}
+
 	@media (max-width: 1024px) {
 		.hero-background {
-			/* anchored to the right, centered vertically */
-			background-position: 72% center; 
+			background-position: 72% center;
 		}
-	}
 	}
 </style>
 
@@ -271,7 +267,7 @@ import logoImage from '../assets/logo.svg';
 			let hasScrolled = false;
 			
 			const handleScroll = () => {
-				if (window.scrollY >600 && !hasScrolled) {
+				if (window.scrollY > 600 && !hasScrolled) {
 					scrollPrompt.style.opacity = '0';
 					setTimeout(() => {
 						scrollPrompt.remove();

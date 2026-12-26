@@ -24,15 +24,15 @@ import Footer from '../components/Footer.astro';
 					<h2>Getting Started & The Sessions</h2>
 				</div>
 				<details class="faq-item">
-					<summary>How do you match a tutor to my child?</summary>
+					<summary>How do sessions work for my child?</summary>
 					<div class="faq-answer">
-						<p>The right tutor-student relationship is where the magic happens. During our initial free consultation, we take the time to understand your child's specific academic needs, their unique learning style, and their personality. We then handpick a tutor from our team whose expertise and teaching approach are perfectly suited to help them thrive.</p>
+						<p>During our initial free consultation and taster session, we take the time to understand your child's specific academic needs, learning style, and personality. Every session is tailored directly around how they learn best, building confidence and exam technique at a pace that suits them.</p>
 					</div>
 				</details>
 				<details class="faq-item">
-					<summary>Are all tutors DBS checked?</summary>
+					<summary>Are sessions DBS checked?</summary>
 					<div class="faq-answer">
-						<p>Yes, absolutely. The safety and well-being of our students is our highest priority. All of our tutors undergo an enhanced DBS check and are thoroughly interviewed as part of our rigorous vetting process, so you can have complete peace of mind.</p>
+						<p>Yes, absolutely. The safety and well-being of our students is our highest priority, and sessions are delivered with an enhanced DBS check in place so you can have complete peace of mind.</p>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -44,13 +44,13 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>Do you follow my child's school curriculum?</summary>
 					<div class="faq-answer">
-						<p>Absolutely. Our tutors are experienced with all major UK exam boards (e.g., AQA, Edexcel, OCR). We tailor our sessions to align directly with the curriculum and specification your child is following in school, ensuring our work is always relevant and targeted towards their exams.</p>
+						<p>Absolutely. Sessions are aligned with major UK exam boards (such as AQA, Edexcel, OCR, CCEA, and WJEC) and specifications, ensuring our work is always relevant and targeted towards your child's exams.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>Are sessions online or in-person?</summary>
 					<div class="faq-answer">
-						<p>All of our tutoring sessions are conducted online via Google Meets, providing a flexible, effective, and safe learning environment that can be accessed from the comfort of your home.</p>
+						<p>All tutoring sessions are conducted online via Google Meet, providing a flexible, effective, and safe learning environment that can be accessed from the comfort of your home.</p>
 					</div>
 				</details>
 
@@ -61,19 +61,19 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>How much do your sessions cost?</summary>
 					<div class="faq-answer">
-						<p>Our rates vary depending on the subject and academic level. We are committed to providing high-value, expert tuition that makes a real impact. Please get in touch for a detailed price list, which we are happy to discuss during your free, no-obligation consultation.</p>
+						<p>Rates vary depending on the subject and academic level. Please get in touch for a detailed price list, which we are happy to discuss during your free, no-obligation consultation.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>How is payment handled?</summary>
 					<div class="faq-answer">
-						<p>For your convenience, payments are made by direct bank transfer. To ensure smooth scheduling, we ask that payments are made no later than 7 days after a session has taken place. We send out friendly reminders every Sunday for any outstanding payments.</p>
+						<p>Payments are made by direct bank transfer via invoice from New Leaf Academy. To keep scheduling straightforward, we ask that payments are settled within 7 days of invoicing, with friendly reminders sent as needed.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>What is your cancellation policy?</summary>
 					<div class="faq-answer">
-						<p>We know that family life is busy and plans can change. If your child cannot attend a scheduled session, we will do our best to find a suitable alternative time, provided you can give us at least 24 hours' notice.</p>
+						<p>We know that family life is busy and plans can change. If your child cannot attend a scheduled session, we will do our best to find a suitable alternative time, provided you give at least 24 hours' notice.</p>
 					</div>
 				</details>
 
@@ -84,13 +84,13 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>How will I know if my child is making progress?</summary>
 					<div class="faq-answer">
-						<p>We believe in a strong partnership with parents. You will receive regular feedback to keep you informed of your child's journey. After each session, the tutor makes notes on what was covered, celebrating successes and identifying areas for improvement. We are always happy to schedule a brief chat to discuss progress in more detail.</p>
+						<p>We believe in a strong partnership with parents. You will receive regular feedback to keep you informed of your child's journey, including session notes celebrating successes and highlighting areas for improvement, plus quick check-ins whenever you need them.</p>
 					</div>
 				</details>
 				<details class="faq-item">
-					<summary>What if my child doesn't "click" with their tutor?</summary>
+					<summary>What if we want to adjust the teaching style or focus?</summary>
 					<div class="faq-answer">
-						<p>This is a very important question. While we take great care in our matching process, we understand that sometimes the chemistry isn't quite right. If for any reason you or your child feel the match isn't working, please let us know immediately. Your child's comfort is paramount, and we will be happy to arrange a session with an alternative tutor at no extra charge.</p>
+						<p>Your child's comfort and progress come first. If anything about the pacing, format, or focus isn't clicking, let us know straight away and we'll adapt future sessions around what works best for them.</p>
 					</div>
 				</details>
 			</div>
@@ -124,7 +124,7 @@ import Footer from '../components/Footer.astro';
 
 	h1, .intro-text {
 		text-align: center;
-		color: var(--accent-light)
+		color: var(--accent-light);
 	}
 
 	.intro-text {
@@ -148,7 +148,7 @@ import Footer from '../components/Footer.astro';
 		margin-bottom: 0.5em;
 		padding-bottom: 0.5em;
 		border-bottom: 2px solid var(--border-color);
-		color: var(--accent-light)
+		color: var(--accent-light);
 	}
 
 	.faq-heading h2 {
@@ -205,19 +205,17 @@ import Footer from '../components/Footer.astro';
 		transform: rotate(-90deg);
 	}
 
-    /* --- NEW ANIMATION STYLES --- */
-    .faq-answer {
-        overflow: hidden;
-        transition: height 0.5s ease-out; /* Slower animation */
-    }
+	.faq-answer {
+		overflow: hidden;
+		transition: height 0.5s ease-out;
+	}
 	
 	.faq-answer p {
-        padding: 0 1.5em 1.5em;
+		padding: 0 1.5em 1.5em;
 		margin: 0;
-        line-height: 1.7;
+		line-height: 1.7;
 	}
 
-	/* Final CTA Section */
 	.cta-section {
 		text-align: center;
 		margin-top: 4em;
@@ -260,8 +258,11 @@ import Footer from '../components/Footer.astro';
       const details = summary.parentElement;
       const answer = summary.nextElementSibling;
 
+      if (!(details instanceof HTMLDetailsElement) || !(answer instanceof HTMLElement)) {
+        return;
+      }
+
       if (details.hasAttribute('open')) {
-        // Closing animation
         const closeAnimation = answer.animate(
           { height: [answer.scrollHeight + 'px', '0'] },
           { duration: 400, easing: 'ease-out' }
@@ -270,7 +271,6 @@ import Footer from '../components/Footer.astro';
           details.removeAttribute('open');
         };
       } else {
-        // Opening animation
         details.setAttribute('open', '');
         answer.animate(
           { height: ['0', answer.scrollHeight + 'px'] },
