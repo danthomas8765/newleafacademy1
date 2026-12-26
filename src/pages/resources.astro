@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 // We no longer need the <Image> component here, but we still import the paths
 import mathsIcon from '../assets/mathsicon.png';
-import englishIcon from '../assets/englishicon.png';
 import scienceIcon from '../assets/scienceicon.webp';
 import studyIcon from '../assets/studyicon.png';
 ---
@@ -23,7 +22,7 @@ import studyIcon from '../assets/studyicon.png';
 			</p>
 
 			<div class="resources-container">
-				<a href="/maths-resources" class="resource-card-link">
+				<a href="/maths-resources/" class="resource-card-link">
 					<div class="resource-card">
 						<div class="icon-container" style={`-webkit-mask-image: url(${mathsIcon.src}); mask-image: url(${mathsIcon.src});`}></div>
 						<h2 class="resource-heading">Mathematics</h2>
@@ -31,7 +30,7 @@ import studyIcon from '../assets/studyicon.png';
 					</div>
 				</a>
 
-				<a href="/science-resources" class="resource-card-link">
+				<a href="/science-resources/" class="resource-card-link">
 					<div class="resource-card">
 						<div class="icon-container" style={`-webkit-mask-image: url(${scienceIcon.src}); mask-image: url(${scienceIcon.src});`}></div>
 						<h2 class="resource-heading">Science</h2>
@@ -39,7 +38,7 @@ import studyIcon from '../assets/studyicon.png';
 					</div>
 				</a>
 
-				<a href="/general-resources" class="resource-card-link">
+				<a href="/general-resources/" class="resource-card-link">
 					<div class="resource-card">
 						<div class="icon-container" style={`-webkit-mask-image: url(${studyIcon.src}); mask-image: url(${studyIcon.src});`}></div>
 						<h2 class="resource-heading">General Learning & Revision</h2>
