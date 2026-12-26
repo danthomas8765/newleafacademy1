@@ -10,9 +10,20 @@ import teachingAward2 from '../../assets/teaching-award-2.jpg';
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title="Dan's Teaching Excellence Award | New Leaf Academy" description="Read about Dan's journey to receiving an award for exceptional teaching from the Thai Ministry of Education." />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	</head>
+		<BaseHead
+	title="Dan's Teaching Excellence Award | New Leaf Academy"
+	description="Read about Dan Thomas receiving an award for exceptional teaching from the Thai Ministry of Education and how it shaped New Leaf Academy."
+	type="article"
+	schema={{
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: 'My Teaching Excellence Award',
+		description: 'Receiving an award for exceptional teaching from the Thai Ministry of Education.',
+		datePublished: '2025-01-15',
+		author: { '@id': 'https://new-leaf-academy.co.uk/dan-thomas/#person' },
+		publisher: { '@id': 'https://new-leaf-academy.co.uk/#organization' },
+	}}
+/>	</head>
 	<body>
 		<Header />
 		<main>
@@ -54,7 +65,7 @@ import teachingAward2 from '../../assets/teaching-award-2.jpg';
 			<div class="cta-section">
 				<h2>Inspired by Dedicated Teaching?</h2>
 				<p>My commitment to continuous improvement and effective teaching is at the heart of New Leaf Academy. Book a free consultation to see how our passion can benefit your child's learning.</p>
-				<a href="/consultations" class="cta-button">
+				<a href="/consultations/" class="cta-button">
 					Book Your Free Consultation and Taster Session	
 				</a>
 			</div>

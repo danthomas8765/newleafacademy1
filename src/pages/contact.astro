@@ -3,16 +3,19 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
-
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 	<head>
-		<BaseHead title="Contact Us" description="Get in touch with New Leaf Academy." />
+		<BaseHead
+			title="Book a Free Tutoring Consultation & Taster Session | New Leaf Academy"
+			description="Request a free, no-obligation consultation and 30-minute online taster session with Dan Thomas for 11+, KS3, GCSE, or A-Level Maths and Science."
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<h1>Contact Us</h1>
-			<p>Have a question? Fill out the form below and we'll get back to you as soon as possible.</p>
+			<p>Have a question? Fill out the form below and I'll get back to you as soon as possible.</p>
 
 			<div class="contact-details">
 				<div class="contact-item">
@@ -45,7 +48,7 @@ import Footer from '../components/Footer.astro';
 			<form action="https://api.web3forms.com/submit" 
 			method="POST" class="contact-form">
 				<input type="hidden" name="access_key" value="a5d9784e-6e34-43a8-b0ff-3473a68acbc6">
-				<input type="hidden" name="redirect" value="https://new-leaf-academy.co.uk/thank-you">
+				<input type="hidden" name="redirect" value="https://new-leaf-academy.co.uk/thank-you/" />
 				<input type="hidden" name="subject" value="New Contact Form Submission from your Website">
 
 				<div class="form-group">

@@ -3,21 +3,24 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
-
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 	<head>
-		<BaseHead title="Free Consultation | New Leaf Academy" description="Book your free consultation and taster session with New Leaf Academy." />
+		<BaseHead
+			title="Book a Free Tutoring Consultation & Taster Session | New Leaf Academy"
+			description="Request a free, no-obligation consultation and 30-minute online taster session with Dan Thomas for 11+, KS3, GCSE, or A-Level Maths and Science."
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<h1>Request Your Free Consultation</h1>
-			<p>We're excited to learn more about your needs. Please fill out the form below, and we'll be in touch shortly to schedule your free consultation and taster session.</p>
+			<p>I'm excited to learn more about your needs. Please fill out the form below, and I'll be in touch shortly to schedule your free consultation and taster session.</p>
 
 			<form action="https://api.web3forms.com/submit" method="POST" class="consultation-form">
 
 				<input type="hidden" name="access_key" value="a5d9784e-6e34-43a8-b0ff-3473a68acbc6">
-				<input type="hidden" name="redirect" value="https://new-leaf-academy.co.uk/thank-you">
+				<input type="hidden" name="redirect" value="https://new-leaf-academy.co.uk/thank-you/" />
 				<input type="hidden" name="subject" value="New Consultation Request from your Website">
 
 				<div class="form-group">
@@ -45,7 +48,7 @@ import Footer from '../components/Footer.astro';
 					<textarea id="details" name="details" rows="5" required></textarea>
 				</div>
 				<div class="form-group">
-					<label for="availability">Let us know some good times to call you (Optional)</label>
+					<label for="availability">Good times to call you (Optional)</label>
 					<input type="text" id="availability" name="availability" />
 				</div>
 				<button type="submit" class="submit-btn">Submit Request</button>

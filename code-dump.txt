@@ -1,0 +1,4571 @@
+﻿===== PROJECT FILE TREE =====
+.gitignore (302 bytes)
+.\astro.config.mjs (398 bytes)
+.\package-lock.json (259451 bytes)
+.\package.json (644 bytes)
+.\README.md (3185 bytes)
+.\tsconfig.json (166 bytes)
+.\wrangler.json (253 bytes)
+.\public\favicon.ico (15406 bytes)
+.\public\favicon.svg (1526 bytes)
+.\public\logo.svg (1536 bytes)
+.\public\robots.txt (157 bytes)
+.\public\site.webmanifest (308 bytes)
+.\public\_redirects (230 bytes)
+.\public\fonts\atkinson-bold.woff (23780 bytes)
+.\public\fonts\atkinson-regular.woff (22792 bytes)
+.\public\fonts\Dosis-Regular.ttf (73140 bytes)
+.\public\fonts\libre-baskerville-v17-latin-700.woff2 (29128 bytes)
+.\public\fonts\libre-baskerville-v17-latin-italic.woff2 (29616 bytes)
+.\public\fonts\libre-baskerville-v17-latin-regular.woff2 (28300 bytes)
+.\src\consts.ts (353 bytes)
+.\src\env.d.ts (45 bytes)
+.\src\assets\11+13+.jpg (15257193 bytes)
+.\src\assets\alevel.jpg (2784071 bytes)
+.\src\assets\chooseus1.jpg (19208337 bytes)
+.\src\assets\chooseus2.jpg (158908 bytes)
+.\src\assets\chooseus3.jpg (47466 bytes)
+.\src\assets\chooseus4.jpg (8198535 bytes)
+.\src\assets\confidence.jpg (4049097 bytes)
+.\src\assets\confidence.png (438401 bytes)
+.\src\assets\danbio.jpg (728279 bytes)
+.\src\assets\danbio1.jpg (2804169 bytes)
+.\src\assets\danbio2.jpg (318570 bytes)
+.\src\assets\danpic1.jpg (138974 bytes)
+.\src\assets\danthomas.jpg (61462 bytes)
+.\src\assets\englishicon.png (27659 bytes)
+.\src\assets\gcse.jpg (1200493 bytes)
+.\src\assets\howitworks1.jpg (864403 bytes)
+.\src\assets\howitworks2.jpg (3397861 bytes)
+.\src\assets\howitworks3.jpg (979934 bytes)
+.\src\assets\logo.svg (1536 bytes)
+.\src\assets\mathsicon.png (5911 bytes)
+.\src\assets\resultsday.webp (77524 bytes)
+.\src\assets\safeguarding.jpg (96440 bytes)
+.\src\assets\schedule.avif (48093 bytes)
+.\src\assets\scienceicon.webp (7052 bytes)
+.\src\assets\shakehands.jpeg (159401 bytes)
+.\src\assets\studyicon.png (17548 bytes)
+.\src\assets\teaching-award-1.jpg (106790 bytes)
+.\src\assets\teaching-award-2.jpg (1640887 bytes)
+.\src\assets\webpic.png (935910 bytes)
+.\src\assets\woman-chatting-her-smartphone.jpg (6557017 bytes)
+.\src\components\BaseHead.astro (3965 bytes)
+.\src\components\Footer.astro (2364 bytes)
+.\src\components\Header.astro (12757 bytes)
+.\src\components\HeaderLink.astro (549 bytes)
+.\src\components\TestimonialCarousel.astro (9671 bytes)
+.\src\pages\404.astro (870 bytes)
+.\src\pages\about.astro (4025 bytes)
+.\src\pages\consultations.astro (3728 bytes)
+.\src\pages\contact.astro (6071 bytes)
+.\src\pages\dan-thomas.astro (8288 bytes)
+.\src\pages\FAQs.astro (9963 bytes)
+.\src\pages\general-resources.astro (4907 bytes)
+.\src\pages\how-it-works.astro (7841 bytes)
+.\src\pages\index.astro (7254 bytes)
+.\src\pages\maths-resources.astro (7104 bytes)
+.\src\pages\resources.astro (5475 bytes)
+.\src\pages\science-resources.astro (6234 bytes)
+.\src\pages\subjects.astro (7098 bytes)
+.\src\pages\thank-you.astro (1266 bytes)
+.\src\pages\why-choose-us.astro (12214 bytes)
+.\src\pages\blog\dan-teaching-award.astro (4943 bytes)
+.\src\styles\global.css (5547 bytes)
+===== FILE: .gitignore =====
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# wrangler files
+.wrangler
+.dev.vars
+
+===== FILE: .\astro.config.mjs =====
+// @ts-check
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://new-leaf-academy.co.uk",
+  trailingSlash: "always",
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes("/thank-you/") &&
+        !page.includes("/tutors/") &&
+        !page.includes("/FAQs/"),
+    }),
+  ],
+});
+===== FILE: .\package.json =====
+{
+  "name": "new-leaf-academy",
+  "description": "1-to-1 online Maths and Science tutoring with Dan Thomas (11+, KS3, GCSE & A-Level).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "check": "astro check && astro build && wrangler deploy --dry-run",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.4.1",
+    "astro": "^5.13.9",
+    "sharp": "^0.35.6",
+    "typescript": "5.8.3"
+  },
+  "devDependencies": {
+    "wrangler": "4.21.x"
+  }
+}
+
+===== FILE: .\README.md =====
+# Astro Starter Kit: Blog
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template)
+
+![Astro Template Preview](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
+
+<!-- dash-content-start -->
+
+Create a blog with Astro and deploy it on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
+
+Features:
+
+- âœ… Minimal styling (make it your own!)
+- âœ… 100/100 Lighthouse performance
+- âœ… SEO-friendly with canonical URLs and OpenGraph data
+- âœ… Sitemap support
+- âœ… RSS Feed support
+- âœ… Markdown & MDX support
+- âœ… Built-in Observability logging
+
+<!-- dash-content-end -->
+
+## Getting Started
+
+Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+
+```bash
+npm create cloudflare@latest -- --template=cloudflare/templates/astro-blog-starter-template
+```
+
+A live public deployment of this template is available at [https://astro-blog-starter-template.templates.workers.dev](https://astro-blog-starter-template.templates.workers.dev)
+
+## ðŸš€ Project Structure
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## ðŸ§ž Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                           | Action                                           |
+| :-------------------------------- | :----------------------------------------------- |
+| `npm install`                     | Installs dependencies                            |
+| `npm run dev`                     | Starts local dev server at `localhost:4321`      |
+| `npm run build`                   | Build your production site to `./dist/`          |
+| `npm run preview`                 | Preview your build locally, before deploying     |
+| `npm run astro ...`               | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help`         | Get help using the Astro CLI                     |
+| `npm run build && npm run deploy` | Deploy your production site to Cloudflare        |
+| `npm wrangler tail`               | View real-time logs for all Workers              |
+
+## ðŸ‘€ Want to learn more?
+
+Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Credit
+
+This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+
+===== FILE: .\tsconfig.json =====
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "strictNullChecks": true
+  }
+}
+
+===== FILE: .\wrangler.json =====
+{
+  "name": "newleafacademy",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
+===== FILE: .\public\favicon.svg =====
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><defs><style>.cls-1,.cls-2{fill:#3451a4;}.cls-2{opacity:0.31;}</style></defs><path class="cls-1" d="M320.76,363.1,205,410.78c-1.78.74-3.68-1.59-2.78-3.39l29.88-59.6a6.15,6.15,0,0,1,6.49-3.41l80.56,11.36C322.83,356.25,324,361.75,320.76,363.1Z"/><path class="cls-1" d="M275.66,128.83V236.47c0,.3,0,.6,0,.9s-.09.62-.15.91a15.32,15.32,0,0,1-1.34,3.7L193.38,402.61c-.36.71-1.41.29-1.41-.56V181.78c0-13.22,6.85-24.36,17.73-28.83l63.51-26.09A1.94,1.94,0,0,1,275.66,128.83Z"/><path class="cls-1" d="M343.62,104.1,288.25,214.26c-.58,1.15-2.31.46-2.31-.93V124.69a4.18,4.18,0,0,1,2.46-4l51.49-21.16C342.28,98.55,344.84,101.68,343.62,104.1Z"/><path class="cls-1" d="M354.64,115.72V318.13c0,17.88-13.38,30.48-29.91,28.16l-81.68-11.48a2.74,2.74,0,0,1-2-3.77l34.33-68.29,10.09-20.07L350.2,113.94C351.31,111.71,354.64,113,354.64,115.72Z"/><path class="cls-1" d="M134.7,108.8c0,.28,0,.56,0,.85v-.85Z"/><path class="cls-1" d="M135,146.18c2.6,12.29,19.94,20.52,38.73,18.36a51.24,51.24,0,0,0,5.27-.89,2.15,2.15,0,0,1,2.63,2.1V420.4a1.27,1.27,0,0,1-.69,1.19,26,26,0,0,1-3.21,1.36,29.52,29.52,0,0,1-4,.89c-11,1.27-21.55-1-28.89-5.64-5.17-3.25-8.76-7.64-9.84-12.72a14.69,14.69,0,0,1-.31-2.53"/><polygon class="cls-1" points="312.32 92.73 312.32 93.19 311.48 93.07 312.32 92.73"/><path class="cls-2" d="M312.32,66.16V319.37L135.05,392.68v-248c0-4.23,2.17-7.83,5.8-10.43a18.15,18.15,0,0,1,2.85-1.61l4-1.87L309.39,64.2A2.12,2.12,0,0,1,312.32,66.16Z"/></svg>
+===== FILE: .\public\logo.svg =====
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><defs><style>.cls-1,.cls-2{fill:#3451a4;}.cls-2{opacity:0.31;}</style></defs><path class="cls-1" d="M335.06,377.33,206,430.5c-2,.82-4.1-1.78-3.1-3.79l33.31-66.45a6.84,6.84,0,0,1,7.24-3.79l89.82,12.66C337.37,369.7,338.69,375.83,335.06,377.33Z"/><path class="cls-1" d="M284.78,116.13v120a8.37,8.37,0,0,1,0,1,10.12,10.12,0,0,1-.17,1,16.46,16.46,0,0,1-1.49,4.13l-90,179.1c-.4.79-1.58.32-1.58-.63V175.18c0-14.74,7.65-27.17,19.78-32.15l70.81-29.1A2.17,2.17,0,0,1,284.78,116.13Z"/><path class="cls-1" d="M360.55,88.56,298.81,211.38c-.65,1.29-2.57.52-2.57-1V111.52a4.67,4.67,0,0,1,2.74-4.46l57.41-23.59C359.06,82.37,361.91,85.86,360.55,88.56Z"/><path class="cls-1" d="M372.84,101.52V327.19c0,19.94-14.92,34-33.35,31.4l-91.08-12.8a3.05,3.05,0,0,1-2.2-4.21l38.26-76.13,11.25-22.38L367.88,99.53C369.13,97.05,372.84,98.53,372.84,101.52Z"/><path class="cls-1" d="M127.61,93.81c0,.31,0,.62,0,.93V93.8Z"/><path class="cls-1" d="M127.94,135.47c2.9,13.72,22.23,22.89,43.18,20.48a56.56,56.56,0,0,0,5.87-1,2.4,2.4,0,0,1,2.94,2.34V441.22a1.42,1.42,0,0,1-.77,1.33,32.25,32.25,0,0,1-3.58,1.51,34.53,34.53,0,0,1-4.46,1c-12.29,1.41-24-1.16-32.21-6.3-5.77-3.62-9.77-8.51-11-14.17a16.33,16.33,0,0,1-.35-2.83"/><polygon class="cls-1" points="325.65 75.88 325.65 76.4 324.72 76.27 325.65 75.88"/><path class="cls-2" d="M325.65,46.26V328.58L128,410.31V133.82c0-4.71,2.41-8.72,6.47-11.62a19,19,0,0,1,3.17-1.79l4.49-2.09L322.39,44.07A2.36,2.36,0,0,1,325.65,46.26Z"/></svg>
+===== FILE: .\public\robots.txt =====
+# Allow all crawlers to access all content
+User-agent: *
+Allow: /
+
+# Provide a link to your sitemap
+Sitemap: https://new-leaf-academy.co.uk/sitemap-index.xml
+===== FILE: .\public\site.webmanifest =====
+{
+  "name": "New Leaf Academy",
+  "short_name": "New Leaf",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2c4fb9",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+]
+} 
+===== FILE: .\public\_redirects =====
+/beyond-the-classroom /blog/ 301
+/beyond-the-classroom/ /blog/ 301
+/FAQs /faqs/ 301
+/FAQs/ /faqs/ 301
+/tutors /dan-thomas/ 301
+/tutors/ /dan-thomas/ 301
+/english-resources /resources/ 301
+/english-resources/ /resources/ 301
+===== FILE: .\src\consts.ts =====
+export const SITE_BRAND = "New Leaf Academy";
+export const SITE_TITLE = "New Leaf Academy | 1-to-1 Online Maths & Science Tutor (GCSE & A-Level)";
+export const SITE_DESCRIPTION =
+  "Personalised 1-to-1 online Maths, Physics, and Science tutoring with Dan Thomas. Specialist confidence-building tuition for 11+, KS3, GCSE, and A-Level across the UK.";
+===== FILE: .\src\env.d.ts =====
+/// <reference path="../.astro/types.d.ts" />
+===== FILE: .\src\assets\logo.svg =====
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><defs><style>.cls-1,.cls-2{fill:#3451a4;}.cls-2{opacity:0.31;}</style></defs><path class="cls-1" d="M335.06,377.33,206,430.5c-2,.82-4.1-1.78-3.1-3.79l33.31-66.45a6.84,6.84,0,0,1,7.24-3.79l89.82,12.66C337.37,369.7,338.69,375.83,335.06,377.33Z"/><path class="cls-1" d="M284.78,116.13v120a8.37,8.37,0,0,1,0,1,10.12,10.12,0,0,1-.17,1,16.46,16.46,0,0,1-1.49,4.13l-90,179.1c-.4.79-1.58.32-1.58-.63V175.18c0-14.74,7.65-27.17,19.78-32.15l70.81-29.1A2.17,2.17,0,0,1,284.78,116.13Z"/><path class="cls-1" d="M360.55,88.56,298.81,211.38c-.65,1.29-2.57.52-2.57-1V111.52a4.67,4.67,0,0,1,2.74-4.46l57.41-23.59C359.06,82.37,361.91,85.86,360.55,88.56Z"/><path class="cls-1" d="M372.84,101.52V327.19c0,19.94-14.92,34-33.35,31.4l-91.08-12.8a3.05,3.05,0,0,1-2.2-4.21l38.26-76.13,11.25-22.38L367.88,99.53C369.13,97.05,372.84,98.53,372.84,101.52Z"/><path class="cls-1" d="M127.61,93.81c0,.31,0,.62,0,.93V93.8Z"/><path class="cls-1" d="M127.94,135.47c2.9,13.72,22.23,22.89,43.18,20.48a56.56,56.56,0,0,0,5.87-1,2.4,2.4,0,0,1,2.94,2.34V441.22a1.42,1.42,0,0,1-.77,1.33,32.25,32.25,0,0,1-3.58,1.51,34.53,34.53,0,0,1-4.46,1c-12.29,1.41-24-1.16-32.21-6.3-5.77-3.62-9.77-8.51-11-14.17a16.33,16.33,0,0,1-.35-2.83"/><polygon class="cls-1" points="325.65 75.88 325.65 76.4 324.72 76.27 325.65 75.88"/><path class="cls-2" d="M325.65,46.26V328.58L128,410.31V133.82c0-4.71,2.41-8.72,6.47-11.62a19,19,0,0,1,3.17-1.79l4.49-2.09L322.39,44.07A2.36,2.36,0,0,1,325.65,46.26Z"/></svg>
+===== FILE: .\src\components\BaseHead.astro =====
+---
+import '../styles/global.css';
+import { SITE_BRAND, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import defaultOgImage from '../assets/webpic.png';  
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const siteUrl = Astro.site ?? new URL('https://new-leaf-academy.co.uk');
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  image = defaultOgImage.src,
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const imageUrl = new URL(image, siteUrl).href;
+
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${siteUrl.origin}/#organization`,
+      name: SITE_BRAND,
+      url: siteUrl.origin,
+      logo: `${siteUrl.origin}/logo.svg`,
+      description: SITE_DESCRIPTION,
+      email: 'info@new-leaf-academy.co.uk',
+      telephone: '+447599511507',
+      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      sameAs: ['https://www.facebook.com/newleafacademyuk'],
+      founder: { '@id': `${siteUrl.origin}/dan-thomas/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl.origin}/dan-thomas/#person`,
+      name: 'Dan Thomas',
+      jobTitle: 'Founder & Online Maths and Science Tutor',
+      url: `${siteUrl.origin}/dan-thomas/`,
+      worksFor: { '@id': `${siteUrl.origin}/#organization` },
+      knowsAbout: [
+        'GCSE Mathematics',
+        'A-Level Mathematics',
+        'Further Mathematics',
+        'GCSE Science',
+        'A-Level Physics',
+        'A-Level Chemistry',
+        '11+ and 13+ Entrance Exams',
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${siteUrl.origin}/#service`,
+      serviceType: '1-to-1 Online Maths and Science Tutoring',
+      provider: { '@id': `${siteUrl.origin}/#organization` },
+      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceLocation: { '@type': 'VirtualLocation', url: siteUrl.origin },
+      },
+    },
+  ],
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#162293" />
+
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Preload critical fonts matching actual files in /public/fonts/ -->
+<link
+  rel="preload"
+  href="/fonts/atkinson-regular.woff"
+  as="font"
+  type="font/woff"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/libre-baskerville-v17-latin-regular.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/libre-baskerville-v17-latin-700.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+<!-- Open Graph -->
+<meta property="og:locale" content="en_GB" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_BRAND} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={imageUrl} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+===== FILE: .\src\components\Footer.astro =====
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-links">
+		<a href="/">Home</a>
+		<a href="/subjects/">Subjects</a>
+		<a href="/dan-thomas/">Meet Dan</a>
+		<a href="/how-it-works/">How It Works</a>
+		<a href="/why-choose-us/">Why New Leaf</a>
+		<a href="/resources/">Resources</a>
+		<a href="/blog/dan-teaching-award/">Teaching Award</a>
+		<a href="/about/">About</a>
+		<a href="/faqs/">FAQs</a>
+		<a href="/contact/">Contact</a>
+	</div>
+	<div class="social-links">
+    <a href="https://www.facebook.com/newleafacademyuk" rel="noopener noreferrer" target="_blank" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+    </a>
+	<a href="https://wa.me/447599511507" rel="noopener noreferrer" target="_blank" aria-label="WhatsApp">
+  		<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 
+0 1 2 2z"></path></svg>
+	</a>
+	</div>
+	<div class="copyright">
+		&copy; {today.getFullYear()} New Leaf Academy. All rights reserved.
+	</div>
+	<p class="location-text">Proudly providing online tuition to families in London, Oxford, Cambridge, Cardiff, Essex, Sussex, Leeds, Manchester, Bristol, Birmingham, Nottingham, Belfast, and across the UK.</p>
+</footer>
+<style>
+	footer {
+		padding: 1em 1em 2em 1em;
+		background: white;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	.footer-links {
+		margin-bottom: 1.5em;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1em 1.5em;
+	}
+	.footer-links a {
+		text-decoration: none;
+		color: rgb(var(--gray));
+		font-weight: bold;
+	}
+	.footer-links a:hover {
+		color: var(--accent);
+	}
+	.social-links {
+		display: flex;
+		justify-content: center;
+		gap: 1em;
+		margin-bottom: 1.5em;
+	}
+	.social-links a {
+		text-decoration: none;
+		color: rgb(var(--gray));
+	}
+	.social-links a:hover {
+		color: var(--accent);
+	}
+</style>
+===== FILE: .\src\components\Header.astro =====
+---
+import HeaderLink from './HeaderLink.astro';
+import { SITE_BRAND } from '../consts';
+---
+<div class="sticky-bar">
+  <p>ðŸš€ <strong>Coming Soon:</strong> Affordable Small Group Tuition for Maths &amp; Science.</p>
+  <a href="/contact/?interest=group" class="sticky-btn">Register Interest</a>
+</div>
+
+<header>
+  <nav>
+    <div class="logo-container">
+      <a href="/">
+        <img
+          src="/logo.svg"
+          alt="New Leaf Academy Logo"
+          class="logo"
+          width="40"
+          height="40"
+          decoding="sync"
+        />
+        <span class="site-title">{SITE_BRAND}</span>
+      </a>
+    </div>
+
+    <div class="nav-links">
+      <div class="internal-links">
+        <HeaderLink href="/">Home</HeaderLink>
+        <HeaderLink href="/subjects/">Subjects</HeaderLink>
+        <HeaderLink href="/dan-thomas/">Meet Dan</HeaderLink>
+        <HeaderLink href="/how-it-works/">How It Works</HeaderLink>
+        <HeaderLink href="/why-choose-us/">Why New Leaf?</HeaderLink>
+        <HeaderLink href="/resources/">Resources</HeaderLink>
+        <HeaderLink href="/about/">About</HeaderLink>
+        <HeaderLink href="/faqs/">FAQs</HeaderLink>
+        <HeaderLink href="/contact/">Contact</HeaderLink>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/newleafacademyuk" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        </a>
+        <a href="https://wa.me/447599511507" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </a>
+      </div>
+    </div>
+
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+            <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    </nav>
+</header>
+<style>
+    /* Sticky Bar Styles */
+    .sticky-bar {
+        background-color: var(--accent-dark); /* Dark blue background */
+        color: white;
+        text-align: center;
+        padding: 0.5em 1em;
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+        width: 100%;
+        /* Ensure it sits above the nav */
+        position: relative; 
+        z-index: 998;
+    }
+
+    .sticky-bar p {
+        margin: 0;
+    }
+
+    .sticky-btn {
+        background-color: var(--accent-pop);
+        color: white;
+        text-decoration: none;
+        padding: 0.3em 0.8em;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 0.85rem;
+        transition: transform 0.2s;
+    }
+
+    .sticky-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+        .sticky-bar {
+            flex-direction: column;
+            gap: 0.5em;
+        }
+    }
+    /* --- Global Header Styles --- */
+    header {
+        margin: 0;
+        padding: 0 1em; /* Overall horizontal padding for the header */
+        background: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        --header-height: 4.5rem;
+        height: var(--header-height);
+        display: flex;
+        align-items: center;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* Distributes space between major sections */
+        width: 100%;
+        height: 100%;
+        flex-wrap: nowrap; /* CRITICAL: All nav content MUST stay on one line */
+        /* min-width: 0; */ /* Removed as it can sometimes over-compress its children */
+    }
+
+    .logo-container {
+        flex-shrink: 0; /* Logo and title should not shrink their *container* size easily */
+        display: flex;
+        align-items: center;
+        /* margin-right: 1em; */ /* Use gap on nav instead for this separation */
+        min-width: min-content; /* Ensure logo/title container respects its content's minimum width */
+    }
+
+    .logo-container a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        color: var(--accent);
+        margin: 0;
+    }
+
+    img.logo {
+        height: 2.2em;
+        width: auto;
+        flex-shrink: 0; /* Image should not shrink below its intrinsic size */
+    }
+
+    .site-title {
+        font-weight: bold;
+        white-space: nowrap;
+        /* âœ… DYNAMIC FONT SIZE FOR SITE TITLE - Adjusted for more aggressive shrink */
+        font-size: clamp(1.1em, 1.4vw, 1.5em); /* Min 0.75em, Max 1.5em */
+        flex-shrink: 1; /* Allow title font to shrink */
+        min-width: min-content; /* Ensure it respects content's minimum width (no ellipsis) */
+    }
+
+    /* --- Desktop & Laptop Link Styles --- */
+    .nav-links {
+        display: flex;
+        align-items: center;
+        flex-grow: 1; /* Takes up available space between logo and its content */
+        justify-content: flex-end; /* Pushes internal links and social links to the right */
+        gap: 0.8em; /* Space between internal-links and social-links */
+        min-width: 0; /* Allows this container to shrink its internal content */
+        flex-shrink: 1; /* Allow nav-links container to shrink */
+        margin-left: 1em; /* Add a bit of margin to prevent overlap with logo-container when shrinking */
+    }
+
+    .internal-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap; /* Internal links MUST stay on one line */
+        gap: clamp(0.2em, 0.4vw, 0.5em); /* âœ… EVEN SMALLER GAP for ultra-tight fit */
+        flex-shrink: 3; /* âœ… VERY EAGER TO SHRINK its overall footprint */
+        min-width: min-content; /* Ensure internal links container respects its content's minimum width */
+    }
+
+    .internal-links > :global(a) {
+        font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+        white-space: nowrap;
+        /* âœ… DYNAMIC FONT SIZE FOR NAV LINKS - Adjusted for more aggressive shrink */
+        font-size: clamp(0.65em, 0.8vw + 0.2em, 1.2em); /* Min 0.65em, Max 1.2em */
+        padding: 0.2em 0.4em;
+        transition: transform 0.2s ease-out, color 0.2s ease-out;
+        flex-shrink: 1; /* Allow individual links' font size to shrink */
+        min-width: min-content; /* Ensure it respects its content's minimum width (no ellipsis) */
+    }
+
+    .internal-links > :global(a:hover) {
+        color: var(--accent-pop);
+        transform: translateY(-2px);
+        text-shadow: -0.04em 0 currentColor, 0.04em 0 currentColor;
+    }
+
+    .internal-links > :global(a.active) {
+        font-weight: bold;
+    }
+
+    .social-links {
+        display: flex;
+        flex-shrink: 0; /* Ensure social links retain their size (icons themselves shrink) */
+        gap: 0.6em; /* âœ… EVEN SMALLER GAP between social icons */
+        align-items: center;
+        /* margin-left: 0.8em; */ /* Use gap on nav-links instead */
+        min-width: min-content; /* Ensure social links container respects its content's minimum width */
+    }
+
+    .social-links a {
+        color: var(--accent);
+        transition: color 0.3s ease;
+        text-decoration: none;
+    }
+
+    /* âœ… DYNAMIC SIZE FOR SOCIAL ICONS - Adjusted for more aggressive shrink */
+    .social-links a svg {
+        width: clamp(16px, 1.6vw, 24px); /* Min 16px, Max 24px */
+        height: clamp(16px, 1.6vw, 24px); /* Min 16px, Max 24px */
+        flex-shrink: 1; /* Allow SVG to shrink */
+    }
+
+    .social-links a:hover {
+        color: var(--accent-pop);
+        transform: translateY(-2px);
+        text-shadow: -0.04em 0 currentColor, 0.04em 0 currentColor;
+    }
+
+    /* --- Hamburger Menu & Icons --- */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1002;
+        color: var(--accent);
+        flex-shrink: 0; /* Don't let toggle shrink */
+        margin-left: 1em; /* Space between social links/nav-links and toggle */
+    }
+
+    .menu-toggle .hamburger-icon { display: block; }
+    .menu-toggle .close-icon { display: none; }
+    .menu-toggle[aria-expanded='true'] .hamburger-icon { display: none; }
+    .menu-toggle[aria-expanded='true'] .close-icon { display: block; }
+
+    /* --- Mobile and Tablet Styles --- */
+    /* This breakpoint will hide the desktop navigation */
+    /* --- Mobile and Tablet Styles --- */
+	@media (max-width: 1125px) {
+		.nav-links {
+			display: none;
+		}
+		.menu-toggle {
+			display: block;
+			margin-left: auto;
+		}
+
+		/* Mobile Menu Overlay Styles (when active) */
+		.nav-links {
+			position: fixed;
+			top: 0;
+			right: 0;
+			width: 70%;
+			max-width: 350px;
+			height: 100vh;
+			background: white;
+			flex-direction: column;
+			justify-content: flex-start; /* âœ… Align items to the top */
+			align-items: center;
+			gap: 1.5em; /* âœ… Reduced gap */
+			transform: translateX(100%);
+			transition: transform 0.3s ease-in-out, visibility 0.3s;
+			visibility: hidden;
+			box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+			z-index: 1001; 
+            padding-top: 4.5em;
+			overflow-y: auto; /* âœ… Allow vertical scrolling */
+            padding-bottom: 1.5em; /* Add padding at the bottom for scroll space */
+            box-sizing: border-box; /* Ensure padding is included in height */
+		}
+
+		.nav-links.is-open {
+			transform: translateX(0);
+			visibility: visible;
+			display: flex;
+		}
+		
+		.nav-links .internal-links,
+		.nav-links .social-links {
+			display: flex;
+			opacity: 0;
+			transition: opacity 0.3s ease-in-out 0.2s;
+			flex-direction: column;
+			gap: 1.2em; /* âœ… Reduced gap */
+			width: 100%;
+			text-align: center;
+		}
+
+        /* âœ… Make social icons horizontal in mobile menu */
+        .nav-links .social-links {
+            flex-direction: row;
+            justify-content: center;
+            gap: 1.5em;
+            margin-top: 1em;
+        }
+
+		.nav-links.is-open .internal-links,
+		.nav-links.is-open .social-links {
+			opacity: 1;
+		}
+		
+		.nav-links.is-open .internal-links > :global(a) {
+			font-size: 1em; /* âœ… Reduced font size */
+			padding-left: 0;
+			white-space: normal;
+		}
+		.nav-links.is-open .internal-links > :global(a:first-child) {
+			border-left: none;
+		}
+
+        .nav-links.is-open .social-links a svg {
+            width: 32px; /* âœ… Slightly larger icons for touch targets */
+            height: 32px;
+        }
+	}
+
+	@media (max-width: 480px) {
+		.nav-links {
+			width: 85%;
+		}
+	}
+</style>
+<script is:inline>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('is-open');
+            const isExpanded = navLinks.classList.contains('is-open');
+            menuToggle.setAttribute('aria-expanded', String(isExpanded));
+
+            if (isExpanded) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        });
+
+        navLinks.addEventListener('click', (event) => {
+            if (event.target.tagName === 'A') {
+                navLinks.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+</script>
+===== FILE: .\src\components\HeaderLink.astro =====
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, class: className, ...props } = Astro.props;
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
+const subpath = pathname.match(/[^\/]+/g);
+const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
+---
+
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
+	<slot />
+</a>
+<style>
+	a {
+		display: inline-block;
+		text-decoration: none;
+	}
+	a.active {
+		font-weight: bolder;
+	}
+</style>
+
+===== FILE: .\src\components\TestimonialCarousel.astro =====
+---
+// No changes to the component's script part.
+---
+<div class="carousel-container">
+	<div class="testimonial-track">
+		<div class="testimonial-slide is-active">
+			<p>"During my GCSEs Dan was an absolute life-saver! I was really struggling with my physics at GCSE level however once Dan came along I started to understand the content more and even delve into more information my teacher hadnâ€™t introduced me to. Without him I really struggled with physics and couldnâ€™t get my head round it however over time he helped me grasp the idea of physics and the content within, eventually resulting to my 9-9 in physics. Heâ€™s an amazing tutor and such a lovely person we always 
+			have great conversations alongside my learning! I canâ€™t wait to continue working with him through my A levels I couldnâ€™t recommend him anymore!"</p>
+			<p class="author">Evan C. - GCSE Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"Thank-you for all your help running up to my A level.
+			You were able to make me understand things clearer and I felt more confident going into my exam.
+			I was able to achieve 2 grades higher than what I was predicted.
+			Thanks again and I would highly recommend you to other students."</p>
+			<p class="author">Evie D. - A-Level Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"Dan is tutoring both my sons.
+			He has built up a positive relationship with them and they both feel they are benefiting from their sessions.
+			Both my sons have additional needs and present very differently to each other.
+			Dan has adapted how he delivers the sessions to meet their needs.
+			Dan has been very communicative with me in terms of how they are doing and flexible when I need to postpone a session or add an extra one.
+			I highly recommend his sessions."</p>
+			<p class="author">Lyn R. - Parent of GCSE Students</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"Dan has been an excellent help for me as I am studying A-Level engineering.
+			He helped me to understand the mathematics involved with the subject that I couldnt understand from just the college lessons alone.
+			His teaching methods are very clear and easy to follow and he can explain things in multiple different ways to make things easier to understand."</p>
+			<p class="author">Dan M. - A-Level Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"Dan has been tutoring me for a few months now, and he's been amazing.
+			We cover all the sciences and maths, which is really helpful when the teachers at school arenâ€™t very clear.
+			Each lesson, I choose one of the four subjects to focus on, and we go over things I find difficult or that would be useful for future exams.
+			What I like most is that he never makes me feel bad for not knowing something or getting a question wrong.
+			Instead, we work together to find ways to help me remember how to solve it or structure an answer."</p>
+			<p class="author">Mina J. - GCSE Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"I enjoyed my sessions with Dan a lot, he really helped with my general understanding of physics as well as how to answer exam questions.
+			Overall I would definitely recommend Dan as he is also a very nice person to talk to as work with."</p>
+			<p class="author">Callum C. - A-Level Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"I've really enjoyed working with Dan as my maths tutor over the past couple of months.
+			The sessions have been really helpful and supportive, and I feel so much more confident in my maths now.
+			I'm really grateful for the progress I've made and would definitely recommend Dan to anyone looking for a great maths tutor."</p>
+			<p class="author">Vi L. - GCSE Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"I only had a few lessons with Dan, but they really helped me feel more confident with maths before my GCSE. 
+				He explained things clearly and made it easier to understand."</p>
+			<p class="author">Julia D. - GCSE Student</p>
+		</div>
+		<div class="testimonial-slide">
+			<p>"My daughter had a few lessons with Dan to help her prepare for her GCSE maths. Even in that short time, he managed to boost her confidence and 
+				explain things in a clear way that really helped her. She went into her exam feeling much more prepared. Thank you, Dan!"</p>
+			<p class="author">Joanna D. - Parent of a GCSE Student</p>
+		</div>
+</div>
+	<div class="carousel-nav">
+		<button id="prevBtn" class="carousel-button" type="button" aria-label="Previous testimonial">â€¹</button>
+		<button id="nextBtn" class="carousel-button" type="button" aria-label="Next testimonial">â€º</button>
+	</div>
+</div>
+<style>
+	.carousel-container {
+		--slide-w: min(600px, calc(100vw - 3rem));
+		--slide-gap: 20px;
+		width: 100%;
+		margin: 2em 0;
+		overflow: hidden;
+		box-sizing: border-box;
+	}
+
+	.testimonial-track {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		/* Pre-center slide 0 in pure CSS before JS runs so there is no horizontal jump */
+		transform: translateX(calc(50% - (var(--slide-w) + var(--slide-gap)) / 2));
+		will-change: transform;
+	}
+
+	.testimonial-slide {
+		flex: 0 0 var(--slide-w);
+		width: var(--slide-w);
+		padding: 1.5em;
+		text-align: center;
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		margin: 0 calc(var(--slide-gap) / 2);
+		box-sizing: border-box;
+		background-color: #ffffff;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	}
+
+	.carousel-container.is-ready .testimonial-slide {
+		transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+	}
+
+	.testimonial-slide.is-active {
+		transform: scale(1);
+		opacity: 1;
+		box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+	}
+
+	.testimonial-slide:not(.is-active) {
+		transform: scale(0.85);
+		opacity: 0.6;
+	}
+
+	.testimonial-slide p {
+		font-style: italic;
+		color: var(--accent);
+	}
+
+	.testimonial-slide .author {
+		font-weight: bold;
+		font-style: normal;
+		margin-top: 1em;
+	}
+
+	.carousel-nav {
+		text-align: center;
+		margin-top: 1em;
+	}
+
+	.carousel-button {
+		background-color: var(--accent-light);
+		color: var(--accent);
+		border: 2px solid var(--accent);
+		font-size: 1.5em;
+		cursor: pointer;
+		border-radius: 50%;
+		width: 45px;
+		height: 45px;
+		margin: 0 10px;
+		transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+	}
+
+	.carousel-button:hover {
+		background-color: var(--accent-pop);
+		color: white;
+		transform: translateY(-2px);
+	}
+</style>
+
+<script is:inline>
+(() => {
+	const container = document.querySelector('.carousel-container');
+	const track = container?.querySelector('.testimonial-track');
+	if (!container || !track) return;
+
+	const prevButton = document.getElementById('prevBtn');
+	const nextButton = document.getElementById('nextBtn');
+
+	let slides = Array.from(track.children);
+	const slideCount = slides.length;
+	let currentIndex = 1;
+	let isTransitioning = false;
+	let autoPlayInterval;
+
+	const firstClone = slides[0].cloneNode(true);
+	firstClone.classList.remove('is-active');
+	const lastClone = slides[slideCount - 1].cloneNode(true);
+	lastClone.classList.remove('is-active');
+
+	track.insertBefore(lastClone, slides[0]);
+	track.appendChild(firstClone);
+	slides = Array.from(track.children);
+
+	const updateSlidePosition = (instant = false) => {
+		const currentSlide = slides[currentIndex];
+		const containerWidth = container.clientWidth;
+		const style = window.getComputedStyle(currentSlide);
+		const slideSpan = currentSlide.offsetWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+		const offset = -(currentIndex * slideSpan) + (containerWidth - slideSpan) / 2;
+
+		track.style.transition = instant ? 'none' : 'transform 0.5s ease-in-out';
+		track.style.transform = `translate3d(${offset}px, 0, 0)`;
+
+		slides.forEach((slide, index) => {
+			slide.classList.toggle('is-active', index === currentIndex);
+		});
+	};
+
+	updateSlidePosition(true);
+	requestAnimationFrame(() => container.classList.add('is-ready'));
+
+	const moveTo = (index) => {
+		if (isTransitioning) return;
+		isTransitioning = true;
+		currentIndex = index;
+		updateSlidePosition(false);
+	};
+
+	track.addEventListener('transitionend', (e) => {
+		if (e.target !== track) return;
+		if (currentIndex === 0) {
+			currentIndex = slideCount;
+			updateSlidePosition(true);
+		} else if (currentIndex === slides.length - 1) {
+			currentIndex = 1;
+			updateSlidePosition(true);
+		}
+		isTransitioning = false;
+	});
+
+	const startAutoPlay = () => {
+		clearInterval(autoPlayInterval);
+		autoPlayInterval = setInterval(() => moveTo(currentIndex + 1), 10000);
+	};
+
+	nextButton?.addEventListener('click', () => { moveTo(currentIndex + 1); startAutoPlay(); });
+	prevButton?.addEventListener('click', () => { moveTo(currentIndex - 1); startAutoPlay(); });
+
+	let touchStartX = 0;
+	container.addEventListener('touchstart', (e) => {
+		touchStartX = e.touches[0].clientX;
+		clearInterval(autoPlayInterval);
+	}, { passive: true });
+
+	container.addEventListener('touchend', (e) => {
+		const diff = touchStartX - e.changedTouches[0].clientX;
+		if (Math.abs(diff) > 50) moveTo(currentIndex + (diff > 0 ? 1 : -1));
+		startAutoPlay();
+	});
+
+	container.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+	container.addEventListener('mouseleave', startAutoPlay);
+	window.addEventListener('resize', () => updateSlidePosition(true));
+	document.fonts?.ready?.then(() => updateSlidePosition(true));
+
+	startAutoPlay();
+})();
+</script>
+
+===== FILE: .\src\pages\404.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<BaseHead title="Page Not Found | New Leaf Academy" noindex={true} />
+	</head>
+	<body>
+		<Header />
+		<main style="max-width: 640px; margin: 3em auto; padding: 0 1em;">
+			<div style="background: white; color: var(--accent); padding: 2.5em 2em; border-radius: 12px; text-align: center; box-shadow: var(--card-shadow);">
+				<h1>Page Not Found</h1>
+				<p>Sorry, that page has moved or doesn't exist.</p>
+				<a href="/" style="display: inline-block; margin-top: 1em; padding: 0.85em 1.75em; background: var(--accent-pop); color: white; border-radius: 8px; font-weight: bold;">Back to Home</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+===== FILE: .\src\pages\about.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+
+// Import the founder image
+import danPic1 from '../assets/danpic1.jpg';
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead title="About New Leaf Academy | Dan's Approach to 1-to-1 Tutoring"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <Header />
+        <main>
+            <h1>About New Leaf Academy</h1>
+            <p class="intro">
+                Welcome to New Leaf Academy. Built on the belief that every student deserves the chance to grow with confidence and discover their own potential, this is the story behind our one-to-one tuition.
+            </p>
+
+            <section class="content-box">
+                <h2>Our Story</h2>
+                <p>
+                    New Leaf Academy was founded by Dan Thomas out of personal experience with the limits of the traditional classroom. After seeing bright, capable students lose confidence when forced into a single pace, I started New Leaf Academy to create a calm, adaptive space focused on genuine understanding rather than rote memorisation.
+                </p>
+                <div class="image-wrapper">
+                    <Image src={danPic1} alt="Dan Thomas, founder of New Leaf Academy" format="webp" loading="eager" />
+                </div>
+            </section>
+
+            <section class="content-box">
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is simple: to empower students to become confident, capable, and curious lifelong learners. The right one-to-one support can transform a student's relationship with education, turning "I can't" into "I can" through research-backed scaffolding, clear explanations, and steady encouragement.
+                </p>
+            </section>
+
+            <section class="content-box">
+                <h2>How I Teach</h2>
+                <p>
+                    Every session is delivered directly by me, combining subject depth in mathematics, sciences, and exam technique with a flexible, student-led approach. Whether a student needs targeted exam intervention, stretch work, or patient support around neurodivergence or anxiety, lessons are shaped around how they actually think.
+                </p>
+            </section>
+        </main>
+        <Footer />
+    </body>
+</html>
+<style>
+    main {
+        color: var(--accent-light);
+        max-width: 800px;
+        margin: 2em auto;
+        padding: 0 1em;
+        box-sizing: border-box;
+    }
+
+    h1, h2 {
+        color: var(--accent);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(1.8em, 5vw, 2.5em);
+        margin-bottom: 0.5em;
+        color: var(--accent-light);
+    }
+
+    p.intro {
+        font-size: clamp(1.1em, 2.5vw, 1.2em);
+        text-align: center;
+        margin-bottom: 3em;
+    }
+
+    h2 {
+        font-size: clamp(1.5em, 4vw, 1.8em);
+        margin-top: 1em;
+        border-bottom: 2px solid rgba(var(--gray-light), 1);
+        padding-bottom: 0.5em;
+        margin-bottom: 1em;
+    }
+
+    p {
+        font-size: clamp(1em, 2vw, 1.1em);
+        line-height: 1.7;
+    }
+
+    section {
+        margin-bottom: 2em;
+    }
+
+    .content-box {
+        background-color: white;
+        padding: 2em;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2em;
+        color: var(--accent);
+    }
+
+    .image-wrapper {
+        margin: 2em auto 0;
+        max-width: 350px;
+        text-align: center;
+    }
+
+    .image-wrapper :global(img) {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: block;
+        margin: 0 auto;
+    }
+</style>
+===== FILE: .\src\pages\consultations.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Free Consultation | New Leaf Academy" description="Book your free consultation and taster session with New Leaf Academy." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Request Your Free Consultation</h1>
+			<p>I'm excited to learn more about your needs. Please fill out the form below, and I'll be in touch shortly to schedule your free consultation and taster session.</p>
+
+			<form action="https://api.web3forms.com/submit" method="POST" class="consultation-form">
+
+				<input type="hidden" name="access_key" value="a5d9784e-6e34-43a8-b0ff-3473a68acbc6">
+				<input type="hidden" name="redirect" value="[https://new-leaf-academy.co.uk/thank-you/](https://new-leaf-academy.co.uk/thank-you/)">
+				<input type="hidden" name="subject" value="New Consultation Request from your Website">
+
+				<div class="form-group">
+					<label for="name">Parent/Student Name</label>
+					<input type="text" id="name" name="name" required />
+				</div>
+				<div class="form-group">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" required />
+				</div>
+				<div class="form-group">
+					<label for="phone">Phone Number</label>
+					<input type="tel" id="phone" name="phone" required />
+				</div>
+				<div class="form-group">
+					<label for="year-group">Student's Current Year Group (e.g., GCSE, A-Level)</label>
+					<input type="text" id="year-group" name="year_group" required />
+				</div>
+				<div class="form-group">
+					<label for="subjects">Subject(s) of Interest</label>
+					<input type="text" id="subjects" name="subjects" required />
+				</div>
+				<div class="form-group">
+					<label for="details">A brief note on what you're looking for</label>
+					<textarea id="details" name="details" rows="5" required></textarea>
+				</div>
+				<div class="form-group">
+					<label for="availability">Good times to call you (Optional)</label>
+					<input type="text" id="availability" name="availability" />
+				</div>
+				<button type="submit" class="submit-btn">Submit Request</button>
+			</form>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		color: white;
+		color: var(--accent);
+		max-width: 800px;
+		margin: 2em auto;
+		padding: 0 1em;
+	}
+
+	main > h1,
+	main > p {
+		text-align: center;
+		color: white;
+	}
+	
+	.consultation-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5em;
+		margin-top: 2.5em;
+		color: white
+	}
+	.form-group {
+		display: flex;
+		flex-direction: column;
+	}
+	.form-group label {
+		margin-bottom: 0.5em;
+		font-weight: bold;
+		color: white;
+	}
+	.form-group input,
+	.form-group textarea {
+		padding: 0.8em;
+		border: 1px solid #ccc;
+		border-radius: 6px;
+		font-family: 'Atkinson', sans-serif;
+		font-size: 1rem;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.form-group input:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 2px rgba(44, 79, 185, 0.2);
+	}
+	.submit-btn {
+		background-color: var(--accent-pop);
+		color: white;
+		border: none;
+		padding: 1em 1.5em;
+		font-size: 1rem;
+		font-weight: bold;
+		border-radius: 6px;
+		cursor: pointer;
+		transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+		align-self: flex-start;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		
+	}
+	.submit-btn:hover {
+		background-color: var(--accent-pop);
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+</style>
+
+===== FILE: .\src\pages\contact.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Contact Dan | New Leaf Academy"
+			description="Get in touch with Dan Thomas at New Leaf Academy to ask a question or arrange 1-to-1 online Maths and Science tutoring."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Contact Us</h1>
+			<p>Have a question? Fill out the form below and I'll get back to you as soon as possible.</p>
+
+			<div class="contact-details">
+				<div class="contact-item">
+					<a href="mailto:info@new-leaf-academy.co.uk">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+						<span>info@new-leaf-academy.co.uk</span>
+					</a>
+				</div>
+				<div class="contact-item">
+					<a href="tel:+447599511507">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 
+						0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+						<span>+44 7599 511507</span>
+					</a>
+				</div>
+				<div class="contact-item">
+					<a href="https://wa.me/447599511507" target="_blank">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+						<span>Message on WhatsApp</span>
+					</a>
+				</div>
+				<div class="contact-item">
+					<a href="https://www.facebook.com/newleafacademyuk" target="_blank">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+						<span>Follow on Facebook</span>
+					</a>
+				</div>
+			</div>
+
+			<form action="https://api.web3forms.com/submit" 
+			method="POST" class="contact-form">
+				<input type="hidden" name="access_key" value="a5d9784e-6e34-43a8-b0ff-3473a68acbc6">
+				<input type="hidden" name="redirect" value="[https://new-leaf-academy.co.uk/thank-you/](https://new-leaf-academy.co.uk/thank-you/)">
+				<input type="hidden" name="subject" value="New Contact Form Submission from your Website">
+
+				<div class="form-group">
+					<label for="name">Name</label>
+					<input type="text" id="name" name="name" required />
+				</div>
+				<div class="form-group">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" required />
+				</div>
+				<div class="form-group">
+					<label for="message">Message</label>
+					<textarea id="message" name="message" rows="5" required></textarea>
+				</div>
+				<button type="submit" class="submit-btn">Send Message</button>
+			</form>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('interest') === 'group') {
+      const messageBox = document.getElementById('message');
+      if (messageBox) {
+        messageBox.value = "Hi, I am interested in registering for the upcoming Small Group Tuition sessions. Please keep me updated on availability.";
+      }
+    }
+  });
+</script>
+
+<style>
+	.contact-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5em;
+		margin-top: 2em;
+	}
+	.form-group {
+		display: flex;
+		flex-direction: column;
+	}
+	.form-group label {
+		margin-bottom: 0.5em;
+		font-weight: bold;
+		color: var(--accent-light);
+	}
+	.form-group input,
+	.form-group textarea {
+		padding: 0.8em;
+		border: 1px solid #ccc;
+		border-radius: 6px;
+		font-family: 'Atkinson', sans-serif;
+		font-size: 1rem;
+		width: 100%;
+	}
+	.form-group input:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 2px rgba(44, 79, 185, 0.2);
+	}
+	.submit-btn {
+		background-color: var(--accent-pop);
+		color: white;
+		border: none;
+		padding: 1em 1.5em;
+		font-size: 1rem;
+		font-weight: bold;
+		border-radius: 6px;
+		cursor: pointer;
+		align-self: flex-start;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+	}
+	.submit-btn:hover {
+		background-color: var(--accent-pop);
+		transform: translateY(-5px);
+		box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+	}
+	.contact-details {
+		margin: 2.5em 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1em;
+		color: var(--accent-light)
+	}
+	.contact-item a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75em;
+		padding: 0.8em 1.2em;
+		border: 2px solid var(--accent-light);
+		border-radius: 8px;
+		text-decoration: none;
+		color: var(--accent-light);
+		font-weight: bold;
+		transition: all 0.3s ease;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	}
+	.contact-item a:hover {
+		background-color: var(--accent-pop);
+		color: white;
+		transform: translateY(-5px);
+		box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+	}
+	.contact-item svg {
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+	}
+	main > h1,
+	main > p:first-of-type {
+		color: var(--accent-light);
+		text-align: center;
+	}
+	main > p:first-of-type {
+		font-size: 1.2rem;
+	}
+</style>
+===== FILE: .\src\pages\dan-thomas.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import danThomasImage from '../assets/danthomas.jpg';
+
+// Import your new bio images
+import danBio1 from '../assets/danbio.jpg';
+import danBio2 from '../assets/danbio1.jpg';
+import danBio3 from '../assets/danbio2.jpg';
+import teachingAwardImage from '../assets/teaching-award-2.jpg';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+	<BaseHead
+		title="Meet Dan Thomas | Online Maths & Physics Tutor | New Leaf Academy"
+		description="Meet Dan Thomas, founder of New Leaf Academyâ€”award-winning Maths, Physics, and Science tutor supporting GCSE and A-Level students across the UK."
+	/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="bio-container">
+				<div class="bio-header">
+					<Image
+						src={danThomasImage}
+						alt="Dan Thomas, Founder and Tutor at New Leaf Academy"
+						class="bio-headshot"
+						width={200}
+						height={200}
+						format="webp"
+						quality={82}
+						loading="eager"
+						fetchpriority="high"
+						decoding="sync"
+					/>
+					<div class="header-text">
+						<h1>Dan Thomas</h1>
+						<p class="role">Founder &amp; Specialist Maths &amp; Science Tutor</p>
+					</div>
+				</div>
+
+				<div class="bio-content">
+					<h2>My Journey</h2>
+					<p>
+						After finishing my GCSEs and A-Levels with all As and A*s, I went on to study at Nottingham University with an unconditional offer. Before settling into my final year, I decided to take a couple of years off to see a bit of the world and gain some life experience. I spent time backpacking and working, which ultimately led me to Thailand.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={danBio1}
+							alt="Dan Thomas travelling in Southeast Asia before beginning his teaching career"
+							widths={[400, 600, 900]}
+							sizes="(max-width: 640px) 90vw, 600px"
+							format="webp"
+							quality={78}
+							loading="eager"
+						/>
+					</div>
+					<p>
+						It was there, in 2022, that I got my TEFL certification and discovered my genuine passion for teaching. I found immense joy in helping students learn, and I dedicated myself to becoming the best teacher I could be. I spent a lot of time researching evidence-backed teaching methods and even consulted with a family member who is a published author on teaching mathematics.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={danBio2}
+							alt="Dan Thomas travelling in Southeast Asia before beginning his teaching career"
+							widths={[400, 600, 900]}
+							sizes="(max-width: 640px) 90vw, 600px"
+							format="webp"
+							quality={78}
+							loading="lazy"
+						/>
+					</div>
+					<p>
+						Soon after, I started teaching Maths, Science, and English as a Foreign Language at some of the local international and bilingual schools. At the same time, I began studying remotely for my degree in Mathematics and Physics with the Open University.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={danBio3}
+							alt="Dan Thomas studying remotely"
+							widths={[400, 600, 900]}
+							sizes="(max-width: 640px) 90vw, 600px"
+							format="webp"
+							quality={78}
+							loading="lazy"
+						/>
+					</div>
+					<p>
+						My dedication to my students was recognised in 2023 when the <a href="/blog/dan-teaching-award/">Thai Ministry of Education awarded me a certificate</a> for exceptional teaching. That same year, I started tutoring online, and I was amazed by the potential of digital toolsâ€”including AIâ€”to make learning more engaging and effective. The feeling of helping a student one-on-one, and seeing them build confidence and achieve success, was incredibly rewarding.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={teachingAwardImage}
+							alt="Dan Thomas receiving his teaching award"
+							widths={[400, 600, 900]}
+							sizes="(max-width: 640px) 90vw, 600px"
+							format="webp"
+							quality={78}
+							loading="eager"
+						/>
+					</div>
+					<p>
+						This is what inspired me to found New Leaf Academy in 2025. Itâ€™s a place where I hope to share my passion and help even more students discover their own potential, just as I've seen with so many of my students in their GCSEs and A-Levels. I specialise in Maths and Physics covering all topics including mechanics, geometry, calculus and number work.
+					</p>
+					<p>
+						I started my teaching career with English as a foreign language. Having to simplify complex ideas for people who couldn't speak my language taught me the power of precision. This experience showed me that learning is most effective when it mirrors how we learn as children: by first seeing a useful context for a skill and then being given the tools to achieve it. I've carried this context-first approach into teaching maths and science, treating them as new languages to be learned. The results have been incredibleâ€”this method has consistently helped students who previously struggled to find their footing.
+					</p>
+				</div>
+				
+				<div class="cta-section">
+					<h2>Ready to Start Your Journey?</h2>
+					<p>I'm ready to help your child build confidence and achieve their target grades. Book a friendly, no-obligation chat today.</p>
+					<a href="/consultations/" class="cta-button">
+						Book Your Free Consultation and Taster Session
+					</a>
+				</div>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:root {
+		--card-bg-color: #f9f9f9;
+		--box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	}
+
+	main {
+		max-width: 900px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+		color: var(--accent);
+	}
+
+	.bio-container {
+		background-color: var(--card-bg-color);
+		padding: 2em;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+
+	.bio-header {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		margin-bottom: 2em;
+		gap: 1em;
+	}
+
+	.bio-headshot {
+		width: clamp(150px, 30vw, 200px);
+		height: clamp(150px, 30vw, 200px);
+		object-fit: cover;
+		border-radius: 50%;
+		border: 5px solid var(--accent);
+		box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+	}
+
+	.header-text h1 {
+		font-size: clamp(2em, 6vw, 2.8em);
+		margin: 0;
+		color: var(--accent);
+	}
+
+	.header-text .role {
+		font-size: clamp(1.1em, 3vw, 1.3em);
+		font-weight: bold;
+		color: var(--accent-pop);
+		margin-top: 0.25em;
+	}
+
+	.bio-content h2 {
+		font-size: clamp(1.5em, 5vw, 2em);
+		color: var(--accent);
+		border-bottom: 2px solid #e9eafc;
+		padding-bottom: 0.5em;
+		margin-bottom: 1em;
+	}
+
+	.bio-content p {
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.8;
+		margin-bottom: 1.5em;
+	}
+
+	/* --- NEW STYLES FOR THE LINK --- */
+	.bio-content p a {
+		color: var(--accent-pop);
+		text-decoration: underline;
+		font-weight: bold;
+	}
+	.bio-content p a:hover {
+		color: var(--accent-dark);
+	}
+	/* --- END NEW STYLES --- */
+
+	.image-wrapper {
+		margin: 2em auto;
+		max-width: 600px;
+		text-align: center;
+	}
+
+	.image-wrapper :global(img) {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	}
+
+	.cta-section {
+		text-align: center;
+		margin-top: 2em;
+		padding: 2em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+		color: var(--accent);
+	}
+	
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+
+	.cta-section p {
+		margin-bottom: 1.5em;
+	}
+
+	.cta-button {
+		display: inline-block;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+
+	@media (min-width: 768px) {
+		.bio-header {
+			flex-direction: row;
+			text-align: left;
+			gap: 2em;
+		}
+	}
+</style>
+===== FILE: .\src\pages\FAQs.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Frequently Asked Questions | New Leaf Academy" description="Find answers to common questions about New Leaf Academy's tutoring services." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Frequently Asked Questions</h1>
+			<p class="intro-text">
+				I know you have questions, and I'm here to provide clear answers. Below are some of the most common inquiries from parents. If there's anything else you'd like to know, please don't hesitate to reach out.
+			</p>
+
+			<div class="faq-container">
+				<div class="faq-heading">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+					<h2>Getting Started & The Sessions</h2>
+				</div>
+				<details class="faq-item">
+					<summary>How do sessions work for my child?</summary>
+					<div class="faq-answer">
+						<p>During our initial free consultation and taster session, I take the time to understand your child's specific academic needs, learning style, and personality. Every session is tailored directly around how they learn best, building confidence and exam technique at a pace that suits them.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>Are sessions DBS checked?</summary>
+					<div class="faq-answer">
+						<p>Yes, absolutely. The safety and well-being of our students is our highest priority, and sessions are delivered with an enhanced DBS check in place so you can have complete peace of mind.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>How long is a typical tutoring session?</summary>
+					<div class="faq-answer">
+						<p>Our standard sessions are 60 minutes long. I find this provides the perfect amount of time to review previous topics, tackle new concepts, and set goals for the next session without overwhelming the student. I can, however, discuss longer sessions for A-Level students or intensive revision if needed.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>Do you follow my child's school curriculum?</summary>
+					<div class="faq-answer">
+						<p>Absolutely. Sessions are aligned with major UK exam boards (such as AQA, Edexcel, OCR, CCEA, and WJEC) and specifications, ensuring our work is always relevant and targeted towards your child's exams.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>Are sessions online or in-person?</summary>
+					<div class="faq-answer">
+						<p>All tutoring sessions are conducted online via Google Meet, providing a flexible, effective, and safe learning environment that can be accessed from the comfort of your home.</p>
+					</div>
+				</details>
+
+				<div class="faq-heading">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+					<h2>Pricing & Payments</h2>
+				</div>
+				<details class="faq-item">
+					<summary>How much do your sessions cost?</summary>
+					<div class="faq-answer">
+						<p>Rates vary depending on the subject and academic level. Please get in touch for a detailed price list, which I am happy to discuss during your free, no-obligation consultation.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>How is payment handled?</summary>
+					<div class="faq-answer">
+						<p>Payments are made by direct bank transfer via invoice from New Leaf Academy. To keep scheduling straightforward, I ask that payments are settled within 7 days of invoicing, with friendly reminders sent as needed.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>What is your cancellation policy?</summary>
+					<div class="faq-answer">
+						<p>I know that family life is busy and plans can change. If your child cannot attend a scheduled session, I will do my best to find a suitable alternative time, provided you give at least 24 hours' notice.</p>
+					</div>
+				</details>
+
+				<div class="faq-heading">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+					<h2>Progress & Communication</h2>
+				</div>
+				<details class="faq-item">
+					<summary>How will I know if my child is making progress?</summary>
+					<div class="faq-answer">
+						<p>We believe in a strong partnership with parents. You will receive regular feedback to keep you informed of your child's journey, including session notes celebrating successes and highlighting areas for improvement, plus quick check-ins whenever you need them.</p>
+					</div>
+				</details>
+				<details class="faq-item">
+					<summary>What if we want to adjust the teaching style or focus?</summary>
+					<div class="faq-answer">
+						<p>Your child's comfort and progress come first. If anything about the pacing, format, or focus isn't clicking, let us know straight away and we'll adapt future sessions around what works best for them.</p>
+					</div>
+				</details>
+			</div>
+
+			<div class="cta-section">
+				<h2>Still Have Questions?</h2>
+				<p>Your questions are important to us. If there's anything else you'd like to discuss, we'd love to hear from you. Book a friendly, no-obligation chat today.</p>
+				<a href="/consultations/" class="cta-button">
+					Book Your Free Consultation and Taster Session
+				</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:root {
+		--card-bg-color: #f9f9f9;
+		--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		--border-color: #e9eafc;
+	}
+
+	main {
+		max-width: 900px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+		color: var(--accent);
+	}
+
+	h1, .intro-text {
+		text-align: center;
+		color: var(--accent-light);
+	}
+
+	.intro-text {
+		max-width: 700px;
+		margin: 0 auto 3em;
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.7;
+	}
+
+	.faq-container {
+		display: flex;
+		flex-direction: column;
+		gap: 1em;
+	}
+
+	.faq-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.75em;
+		margin-top: 2em;
+		margin-bottom: 0.5em;
+		padding-bottom: 0.5em;
+		border-bottom: 2px solid var(--border-color);
+		color: var(--accent-light);
+	}
+
+	.faq-heading h2 {
+		color: var(--accent-light);
+		font-size: clamp(1.3em, 3vw, 1.6em);
+		margin: 0;
+	}
+
+	.faq-heading svg {
+		flex-shrink: 0;
+		width: 28px;
+		height: 28px;
+	}
+
+	.faq-container > .faq-heading:first-of-type {
+		margin-top: 0;
+	}
+
+	.faq-item {
+		background-color: var(--card-bg-color);
+		border-radius: 12px;
+		border: 1px solid var(--border-color);
+		box-shadow: var(--box-shadow);
+	}
+	
+	.faq-item summary {
+		font-size: clamp(1.1em, 2.5vw, 1.25em);
+		font-weight: bold;
+		padding: 1.5em;
+		cursor: pointer;
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.faq-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-item[open] summary {
+		color: var(--accent-dark);
+	}
+
+	.faq-item summary::after {
+		content: 'â€º';
+		font-size: 2em;
+		transform: rotate(90deg);
+		transition: transform 0.3s ease;
+		color: var(--accent);
+	}
+
+	.faq-item[open] summary::after {
+		transform: rotate(-90deg);
+	}
+
+	.faq-answer {
+		overflow: hidden;
+		transition: height 0.5s ease-out;
+	}
+	
+	.faq-answer p {
+		padding: 0 1.5em 1.5em;
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	.cta-section {
+		text-align: center;
+		margin-top: 4em;
+		padding: 2.5em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+		color: var(--accent);
+	}
+	
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+
+	.cta-button {
+		display: inline-block;
+		margin-top: 1.5em;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+</style>
+
+<script>
+  document.querySelectorAll('.faq-item summary').forEach((summary) => {
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      const details = summary.parentElement;
+      const answer = summary.nextElementSibling;
+
+      if (!(details instanceof HTMLDetailsElement) || !(answer instanceof HTMLElement)) {
+        return;
+      }
+
+      if (details.hasAttribute('open')) {
+        const closeAnimation = answer.animate(
+          { height: [answer.scrollHeight + 'px', '0'] },
+          { duration: 400, easing: 'ease-out' }
+        );
+        closeAnimation.onfinish = () => {
+          details.removeAttribute('open');
+        };
+      } else {
+        details.setAttribute('open', '');
+        answer.animate(
+          { height: ['0', answer.scrollHeight + 'px'] },
+          { duration: 400, easing: 'ease-out' }
+        );
+      }
+    });
+  });
+</script>
+===== FILE: .\src\pages\general-resources.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="General Learning & Revision Resources | New Leaf Academy"
+			description="Discover my curated collection of general learning and revision resources to help you study more effectively."
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="resource-intro-container">
+				<h1>General Learning & Revision Resources</h1>
+				<p>
+					Effective learning isn't just about what you study; it's also about how you study. This section is dedicated to proven techniques and strategies that will help you become a more confident and efficient learner, regardless of the subject.
+				</p>
+			</div>
+
+			<div class="resources-container">
+				<section class="resource-section">
+					<h2 class="resource-heading">Study Techniques</h2>
+					<ul class="resource-list">
+						<li>
+							<strong>The Feynman Technique</strong>
+							<p>How to study by teaching yourself.</p>
+							<a href="https://www.youtube.com/watch?v=tkm0TNFzIeg" class="resource-link" target="_blank" rel="noopener noreferrer">Watch Now â†’</a>
+						</li>
+						<li>
+							<strong>13 Study Tips</strong>
+							<p>These study tips are scientifically backed by research that make a big difference.</p>
+							<a href="https://www.youtube.com/watch?v=eVlvxHJdql8" class="resource-link" target="_blank" rel="noopener noreferrer">Watch Now â†’</a>
+						</li>
+						<li>
+							<strong>Managing Exam Stress</strong>
+							<p>Why do we feel stress, and how we can deal with it with a variety of techniques.</p>
+							<a href="https://www.youtube.com/watch?v=-RZ86OB9hw4" class="resource-link" target="_blank" rel="noopener noreferrer">Watch Now â†’</a>
+						</li>
+					</ul>
+				</section>
+			</div>
+
+			<div class="cta-section">
+				<h2>Need One-to-One Guidance?</h2>
+				<p>Personalised one-to-one tuition can help you develop strong study habits and exam confidence. Book a free consultation to get started today!</p>
+				<a href="/consultations/" class="cta-button">
+					Book Your Free Consultation
+				</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		color: var(--accent);
+		max-width: 900px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+	}
+
+	.resource-intro-container {
+		text-align: center;
+		margin-bottom: 3em;
+		color: var(--accent-light);
+	}
+
+	.resource-intro-container h1 {
+		font-size: clamp(1.8em, 5vw, 2.5em);
+		margin-bottom: 0.5em;
+		color: var(--accent-light);
+	}
+
+	.resource-intro-container p {
+		max-width: 700px;
+		margin: 0 auto;
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.7;
+	}
+
+	.resources-container {
+		display: grid;
+		gap: 2.5em;
+		padding: 0 1em;
+	}
+
+	.resource-section {
+		border-bottom: 2px solid var(--gray-light);
+		padding-bottom: 2em;
+	}
+
+	.resource-section:last-of-type {
+		border-bottom: none;
+	}
+
+	.resource-heading {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		color: var(--accent-light);
+		margin-top: 0;
+		margin-bottom: 1em;
+		text-align: center;
+	}
+
+	.resource-list {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: 1.5em;
+	}
+
+	.resource-list li {
+		background-color: white;
+		padding: 1.5em;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+
+	.resource-list li strong {
+		display: block;
+		font-size: clamp(1.1em, 2.5vw, 1.25em);
+		color: var(--accent);
+		margin-bottom: 0.5em;
+	}
+
+	.resource-list li p {
+		margin: 0 0 1em;
+		font-size: clamp(1em, 2vw, 1.1em);
+	}
+
+	.resource-link {
+		color: var(--accent-pop);
+		font-weight: bold;
+		text-decoration: none;
+		transition: color 0.3s ease;
+	}
+
+	.resource-link:hover {
+		color: var(--accent-dark);
+		text-decoration: underline;
+	}
+
+	/* Final CTA Section */
+	.cta-section {
+		text-align: center;
+		margin-top: 4em;
+		padding: 2.5em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+		color: var(--accent);
+	}
+
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+
+	.cta-section p {
+		margin-bottom: 1.5em;
+	}
+
+	.cta-button {
+		display: inline-block;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+
+	@media (min-width: 768px) {
+		.resources-container {
+			grid-template-columns: repeat(1, 1fr);
+		}
+	}
+</style>
+===== FILE: .\src\pages\how-it-works.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+// Add all your images here
+import howItWorks1 from '../assets/woman-chatting-her-smartphone.jpg';
+import howItWorks2 from '../assets/schedule.avif';
+import howItWorks3 from '../assets/howitworks2.jpg';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="How It Works | Online Tutoring Process | New Leaf Academy"
+			description="See how 1-to-1 online Maths and Science tutoring works with Dan Thomasâ€”from a free discovery chat and 30-minute taster session to tailored weekly lessons."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>How It Works</h1>
+			<p class="intro-text">
+				Starting your journey with us is simple, transparent, and designed to ensure the perfect fit for your child. Hereâ€™s a step-by-step look at our process, from our first chat to ongoing success. We know no family or child is the same, so we are flexible and ready to adapt our process to fit your needs.
+			</p>
+
+			<div class="process-grid">
+				<div class="process-row">
+					<div class="steps-column">
+						<div class="step">
+							<div class="step-number">1</div>
+							<div class="step-content">
+								<h3>Initial Contact</h3>
+								<p>Reach out to Dan via our consultation form, email, or phone. He will guide you through the process and answer any initial questions.</p>
+							</div>
+						</div>
+						<div class="step">
+							<div class="step-number">2</div>
+							<div class="step-content">
+								<h3>Discovery Chat</h3>
+								<p>He'll offer to schedule a friendly, informal chat to discuss your child's specific needs, learning style, and academic goals in detail.</p>
+							</div>
+						</div>
+					</div>
+					<div class="image-column">
+            {/* === Image 1: Load Eagerly === */}
+						<Image
+							src={howItWorks1}
+							alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
+					</div>
+				</div>
+
+				<div class="process-row">
+					<div class="image-column">
+            {/* === Image 2: Load Eagerly === */}
+						<Image
+              src={howItWorks2}
+              alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
+					</div>
+					<div class="steps-column">
+						<div class="step">
+							<div class="step-number">3</div>
+							<div class="step-content">
+								<h3>Free Taster Session</h3>
+								<p>He'll book in a 30-minute taster session. This is a great chance for your child to experience his teaching style firsthand, with no obligation to continue.</p>
+							</div>
+						</div>
+						<div class="step">
+							<div class="step-number">4</div>
+							<div class="step-content">
+								<h3>Tailored Learning Plan</h3>
+								<p>After the taster session, we'll work with you to decide on the best course of action and create a plan tailored to your child's goals.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="process-row">
+					<div class="steps-column">
+						<div class="step">
+							<div class="step-number">5</div>
+							<div class="step-content">
+								<h3>Regular Tutoring Sessions</h3>
+								<p>With a plan in place, regular one-to-one sessions will begin, focusing on building knowledge, skills, and confidence in a supportive environment. Your child will be encouraged to lead sessions by picking topics they struggle with.</p>
+							</div>
+						</div>
+						<div class="step">
+							<div class="step-number">6</div>
+							<div class="step-content">
+								<h3>Ongoing Support & Feedback</h3>
+								<p>You'll have direct contact for feedback and questions about progress anytime. If the focus of sessions ever needs to change, it's always easy to adapt.</p>
+							</div>
+						</div>
+					</div>
+					<div class="image-column">
+            {/* === Image 3: Load Lazily === */}
+						<Image
+              src={howItWorks3}
+              alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-section">
+				<h2>Still Need Help?</h2>
+				<p>Personalized one-to-one support is ready to help your child build confidence. Book a free consultation to get started today!</p>
+				<a href="/consultations" class="cta-button">
+					Book Your Free Consultation and Taster Session
+				</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:root {
+		--card-bg-color: #f9f9f9;
+		--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	}
+
+	main {
+		max-width: 1200px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+		color: var(--accent-light);
+	}
+
+	h1, .intro-text {
+		text-align: center;
+		color: var(--accent-light);
+	}
+
+	.intro-text {
+		max-width: 700px;
+		margin: 0 auto 3em;
+		font-size: clamp(1em, 2vw, 1.1em);
+	}
+
+	.steps-column {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5em;
+	}
+
+	.step {
+		display: flex;
+		align-items: center;
+		gap: 1.5em;
+	}
+
+	.step-number {
+		flex-shrink: 0;
+		width: 50px;
+		height: 50px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		background-color: var(--accent);
+		color: white;
+		font-weight: bold;
+		font-size: 1.2em;
+		z-index: 1;
+		border: 4px solid #fff;
+	}
+
+	.step-content {
+		background-color: var(--card-bg-color);
+		padding: 1.5em;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+		flex-grow: 1;
+	}
+
+	.step-content h3 {
+		color: var(--accent);
+		margin: 0 0 0.5em 0;
+		font-size: clamp(1.3em, 3vw, 1.5em);
+	}
+
+	.step-content p {
+		margin: 0;
+		color: var(--accent);
+	}
+	
+	.image-column {
+		display: none; /* Hide images on mobile by default */
+	}
+
+	.process-row {
+		margin-bottom: 3em;
+	}
+
+	/* --- DESKTOP LAYOUT --- */
+	@media (min-width: 1024px) {
+		.process-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: center;
+			gap: 3em;
+		}
+
+		.image-column {
+			display: block; /* Show images on desktop */
+			padding: 1em;
+		}
+
+		/* This makes the second row reverse its column order */
+		.process-row:nth-child(2) .image-column {
+			order: -1;
+		}
+
+		.process-image {
+			width: 100%;
+			height: auto;
+			border-radius: 12px;
+			box-shadow: var(--box-shadow);
+		}
+	}
+
+	.cta-section {
+		text-align: center;
+		margin: 4em auto 0;
+		padding: 2.5em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		color: var(--accent);
+		max-width: 900px;
+	}
+	
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+	.cta-section p {
+		margin-bottom: 1.5em;
+	}
+
+	.cta-button {
+		display: inline-block;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+</style>
+===== FILE: .\src\pages\index.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import { Image } from 'astro:assets';
+import bannerImage from '../assets/webpic.png';
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+
+		<div class="hero">
+			<Image
+				src={bannerImage}
+				alt=""
+				aria-hidden="true"
+				class="hero-background"
+				widths={[640, 1024, 1536]}
+				sizes="100vw"
+				format="webp"
+				quality={75}
+				loading="eager"
+				fetchpriority="high"
+				decoding="sync"
+			/>
+
+			<div class="hero-content">
+				<div class="tagline-wrapper">
+					<img
+						src="/logo.svg"
+						alt="New Leaf Academy Logo"
+						class="hero-logo"
+						width="160"
+						height="160"
+						decoding="sync"
+					/>
+					<div class="hero-headings">
+						<p class="tagline">Grow with Confidence</p>
+						<h1 class="seo-h1">1-to-1 Online Maths &amp; Science Tutoring for KS3, GCSE &amp; A-Level</h1>
+					</div>
+				</div>
+				<p class="sub-tagline">
+					Personalised, confidence-building online tuition directly with founder <a href="/dan-thomas/">Dan Thomas</a>â€”covering <a href="/subjects/">Maths, Further Maths, Physics &amp; Science</a> across all major UK exam boards.
+				</p>
+				<a href="/consultations/" class="cta-button">
+					Book Your Free Consultation &amp; Taster Session
+				</a>
+			</div>
+		</div>
+
+		<main class="content-area">
+			<section class="our-promise">
+				<h2>My Promise to Your Family</h2>
+				<p>
+					I focus on the root of the challenge, not just the symptoms. Often the real barrier to progress in Maths and Science isn't abilityâ€”it's self-doubt. Every session is designed to rebuild your child's confidence by breaking complex ideas into clear, intuitive steps and championing steady progress. Whether you need targeted GCSE or A-Level exam intervention or patient long-term support, we work together until fear of getting it wrong is replaced by the confidence to try.
+				</p>
+			</section>
+
+			<div class="scroll-prompt" id="scroll-prompt">
+				<p>Scroll down to see<br />what students &amp; parents<br />say about lessons</p>
+				<svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 5v14m-7-7l7 7 7-7" />
+				</svg>
+			</div>
+		</main>
+
+		<h2 class="testimonial-heading">What Students and Parents Say</h2>
+		<TestimonialCarousel />
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: calc(100svh - 7rem);
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		color: var(--accent);
+		padding: 2.5rem 1rem;
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	.hero-background {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		border-radius: 0;
+		mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+		z-index: 1;
+	}
+
+	.hero-content {
+		position: relative;
+		background-color: rgba(255, 255, 255, 0.88);
+		padding: 2.5em 2.5em;
+		border-radius: 12px;
+		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+		max-width: 92%;
+		width: 720px;
+		z-index: 2;
+	}
+
+	.tagline-wrapper {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5em;
+		margin-bottom: 1.25em;
+	}
+
+	.hero-logo {
+		width: 140px;
+		height: 140px;
+		flex-shrink: 0;
+	}
+
+	.hero-headings {
+		text-align: left;
+	}
+
+	.tagline {
+		font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+		font-size: clamp(2em, 5vw, 3em);
+		line-height: 1.1;
+		margin: 0 0 0.35em;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	.seo-h1 {
+		font-family: "Atkinson", "Atkinson Fallback", sans-serif;
+		font-size: clamp(1rem, 2vw, 1.2rem);
+		font-weight: 700;
+		line-height: 1.35;
+		color: var(--accent-dark);
+		margin: 0;
+	}
+
+	.sub-tagline {
+		font-size: clamp(1.05em, 2.2vw, 1.2em);
+		margin: 0 auto 1.5em;
+	}
+
+	.sub-tagline a {
+		font-weight: 700;
+		text-decoration: underline;
+	}
+
+	.cta-button {
+		display: inline-block;
+		margin-top: 0.5em;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		color: white;
+		transform: translateY(-4px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+
+	.content-area {
+		padding: 3em 1em 1em;
+		max-width: 1200px;
+		margin: 0 auto;
+		text-align: center;
+		color: var(--accent-light);
+	}
+
+	.our-promise {
+		max-width: 720px;
+		margin: 2em auto;
+		padding: 2em;
+		background-color: var(--card-bg-color);
+		border-radius: 12px;
+		box-shadow: var(--card-shadow);
+	}
+
+	.our-promise h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+
+	.our-promise p {
+		font-size: clamp(1em, 2vw, 1.1em);
+		margin-bottom: 0;
+		color: var(--accent);
+	}
+
+	.testimonial-heading {
+		text-align: center;
+		color: var(--accent-light);
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin: 2em 1em 1em;
+	}
+
+	.scroll-prompt {
+		position: fixed;
+		bottom: 2em;
+		left: 2em;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		color: var(--accent);
+		font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+		font-size: clamp(0.9em, 2vw, 1.05em);
+		font-weight: bold;
+		text-align: center;
+		transition: opacity 0.5s ease-in-out;
+		background-color: rgba(255, 255, 255, 0.88);
+		border-radius: 20px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+		padding: 1em;
+		z-index: 10;
+	}
+
+	.scroll-arrow {
+		width: 36px;
+		height: 36px;
+		animation: bounce 5s infinite;
+		color: var(--accent);
+		display: block;
+		margin: -0.25em auto 0;
+	}
+
+	@keyframes bounce {
+		0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+		40% { transform: translateY(-14px); }
+		60% { transform: translateY(-7px); }
+	}
+
+	@media (max-width: 1024px) {
+		.scroll-prompt { display: none; }
+		.hero-background { object-position: 72% center; }
+	}
+
+	@media (max-width: 600px) {
+		.tagline-wrapper { flex-direction: column; gap: 1em; }
+		.hero-headings { text-align: center; }
+	}
+</style>
+
+<script>
+	const scrollPrompt = document.getElementById('scroll-prompt');
+	if (scrollPrompt) {
+		const handleScroll = () => {
+			if (window.scrollY > 500) {
+				scrollPrompt.style.opacity = '0';
+				window.removeEventListener('scroll', handleScroll);
+				setTimeout(() => scrollPrompt.remove(), 600);
+			}
+		};
+		window.addEventListener('scroll', handleScroll, { passive: true });
+	}
+</script>
+===== FILE: .\src\pages\maths-resources.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead title="Maths Resources | New Leaf Academy" description="Discover our curated collection of resources for Maths to help you learn and revise effectively." />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <div class="resource-intro-container">
+                <h1>Mathematics Resources</h1>
+                <p>
+                    Mathematics is all about practice. Whether you are revising for Edexcel GCSE Maths, preparing for AQA A-Level papers, or need general catch-up support, our resources help you tackle everything from algebra to calculus. Dive in and find guides, videos, and tips to help you excel in your exams.
+                </p>
+            </div>
+
+            <div class="resources-container">
+                <section class="resource-section">
+                    <h2 class="resource-heading">TedEd Maths Videos</h2>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>Five Principles of Extraordinary Math Teaching - Dan Finkel</strong>
+                            <p>These are some amazing ideas which we try to stick to as much as possible in our teaching.</p>
+                            <a href="https://www.youtube.com/watch?v=ytVneQUA5-c" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>4 Steps to Unlock Your Kid's Math Potential - Shalinee Sharma</strong>
+                            <p>A way you as a parent can help your child with maths.</p>
+                            <a href="https://www.youtube.com/watch?v=hg_xzFJ4ZAA" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Why do people get so anxious about math? - Orly Rubinsten</strong>
+                            <p>Understanding the anxiety some students face around maths.</p>
+                            <a href="https://www.youtube.com/watch?v=7snnRaC4t5c" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>What makes people engage with math? - Grant Sanderson</strong>
+                            <p>How to make maths engaging and breakthrough to kids who can't connect with the subject.</p>
+                            <a href="https://www.youtube.com/watch?v=s_L-fp8gDzY" class="resource-link">Watch Now â†’</a>
+                        </li>
+                    </ul>
+                </section>
+                <section class="resource-section">
+                    <h2 class="resource-heading">Interesting Maths Channels</h2>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>3Blue1Brown</strong>
+                            <p>A great channel full of engaging topics to change how your child thinks about maths.</p>
+                            <a href="https://www.youtube.com/@3blue1brown" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Numberphile</strong>
+                            <p>Full of interesting maths ideas which can show the beauty and wonder in maths.</p>
+                            <a href="https://www.youtube.com/@numberphile" class="resource-link">Explore the Channel â†’</a>
+                        </li>
+                        <li>
+                            <strong>blackpenredpen</strong>
+                            <p>Sharing the fun of solving maths, a great channel to help with GCSE and A level revision.</p>
+                            <a href="https://www.youtube.com/c/blackpenredpen" class="resource-link">Watch Now â†’</a>
+                        </li>
+                    </ul>
+                </section>
+                
+                
+            </div>
+
+            <div class="cta-section">
+                <h2>Need Personalized Maths Help?</h2>
+                <p>Looking for 1-to-1 Maths support tailored to how your child learns? Book a free consultation with Dan today to build a personalised learning plan.</p>
+                <a href="/consultations/" class="cta-button">
+                    Book Your Free Consultation
+                </a>
+            </div>
+        </main>
+        <Footer />
+    </body>
+</html>
+
+<style>
+main {
+color: var(--accent);
+max-width: 900px;
+margin: 2em auto;
+padding: 0 1em;
+box-sizing: border-box;
+}
+
+.resource-intro-container {
+	text-align: center;
+	margin-bottom: 3em;
+	color: var(--accent-light)
+}
+
+.resource-intro-container h1 {
+	font-size: clamp(1.8em, 5vw, 2.5em);
+	margin-bottom: 0.5em;
+	color: var(--accent-light)
+}
+
+.resource-intro-container p {
+	max-width: 700px;
+	margin: 0 auto;
+	font-size: clamp(1em, 2vw, 1.1em);
+	line-height: 1.7;
+}
+
+.resources-container {
+	display: grid;
+	gap: 2.5em;
+	padding: 0 1em;
+}
+
+.resource-section {
+	border-bottom: 2px solid var(--gray-light);
+	padding-bottom: 2em;
+}
+
+.resource-section:last-of-type {
+	border-bottom: none;
+}
+
+.resource-heading {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	color: var(--accent-light);
+	margin-top: 0;
+	margin-bottom: 1em;
+	text-align: center;
+}
+
+.resource-list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1.5em;
+}
+
+.resource-list li {
+	background-color: var(--card-bg-color);
+	padding: 1.5em;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	background-color: white;
+}
+
+.resource-list li strong {
+	display: block;
+	font-size: clamp(1.1em, 2.5vw, 1.25em);
+	color: var(--accent);
+	margin-bottom: 0.5em;
+}
+
+.resource-list li p {
+	margin: 0 0 1em;
+	font-size: clamp(1em, 2vw, 1.1em);
+}
+
+.resource-link {
+	color: var(--accent-pop);
+	font-weight: bold;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.resource-link:hover {
+	color: var(--accent-dark);
+	text-decoration: underline;
+}
+
+/* Final CTA Section */
+.cta-section {
+	text-align: center;
+	margin-top: 4em;
+	padding: 2.5em;
+	background-color: white;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	color: var(--accent);
+}
+
+.cta-section h2 {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	margin-top: 0;
+	color: var(--accent);
+}
+.cta-section p {
+    margin-bottom: 1.5em;
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 1em 2em;
+	background-color: var(--accent-pop);
+	color: white;
+	font-weight: bold;
+	text-decoration: none;
+	border-radius: 8px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+	.resources-container {
+		grid-template-columns: repeat(1, 1fr);
+	}
+}
+</style>
+===== FILE: .\src\pages\resources.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+// We no longer need the <Image> component here, but we still import the paths
+import mathsIcon from '../assets/mathsicon.png';
+import englishIcon from '../assets/englishicon.png';
+import scienceIcon from '../assets/scienceicon.webp';
+import studyIcon from '../assets/studyicon.png';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Learning Resources | New Leaf Academy" description="Discover our curated collection of resources for Maths and Science, and more to help you learn and revise effectively." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Learning Resources</h1>
+			<p class="intro-text">
+				We believe that great learning extends beyond our one-to-one sessions. Here, you'll find a hand-picked selection of valuable tools, articles, and videos to support you in your studies.
+			</p>
+
+			<div class="resources-container">
+				<a href="/maths-resources" class="resource-card-link">
+					<div class="resource-card">
+						<div class="icon-container" style={`-webkit-mask-image: url(${mathsIcon.src}); mask-image: url(${mathsIcon.src});`}></div>
+						<h2 class="resource-heading">Mathematics</h2>
+						<p>Explore revision videos, in-depth guides, and practice questions to master key mathematical concepts from GCSE to A-Level.</p>
+					</div>
+				</a>
+
+				<a href="/science-resources" class="resource-card-link">
+					<div class="resource-card">
+						<div class="icon-container" style={`-webkit-mask-image: url(${scienceIcon.src}); mask-image: url(${scienceIcon.src});`}></div>
+						<h2 class="resource-heading">Science</h2>
+						<p>Find video demonstrations of practicals and detailed explanations of scientific principles for all GCSE and A-Level topics.</p>
+					</div>
+				</a>
+
+				<a href="/general-resources" class="resource-card-link">
+					<div class="resource-card">
+						<div class="icon-container" style={`-webkit-mask-image: url(${studyIcon.src}); mask-image: url(${studyIcon.src});`}></div>
+						<h2 class="resource-heading">General Learning & Revision</h2>
+						<p>Discover powerful study methods like the Feynman Technique and Spaced Repetition to make your revision more efficient and effective.</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="cta-section">
+				<h2>Still Need Help?</h2>
+				<p>Looking for 1-to-1 Maths and Science support tailored to how your child learns? Book a free consultation with Dan today to build a personalised learning plan.</p>
+				<a href="/consultations/" class="cta-button">
+					Book Your Free Consultation and Taster Session
+				</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		color: var(--accent);
+		max-width: 900px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+		text-align: center;
+	}
+
+	h1 {
+		color: var(--accent-light);
+		font-size: clamp(1.8em, 5vw, 2.5em);
+		text-align: center;
+		margin-bottom: 0.5em;
+	}
+
+	.intro-text {
+		max-width: 700px;
+		margin: 0 auto 3em;
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.7;
+		color: var(--accent-light)
+	}
+
+	.resources-container {
+		display: grid;
+		gap: 2.5em;
+		text-align: left;
+		padding: 0 1em;
+	}
+
+	.resource-card-link {
+		text-decoration: none;
+		color: inherit;
+	}
+	
+	.resource-card {
+		background-color: white;
+		padding: 2em;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.resource-card-link:hover .resource-card {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+	}
+
+	/* --- UPDATED ICON STYLES --- */
+	.icon-container {
+		width: 48px;
+		height: 48px;
+		margin-bottom: 1em;
+		background-color: var(--accent); /* This sets the icon color */
+		
+		/* These properties apply the image as a mask */
+		mask-size: contain;
+		mask-repeat: no-repeat;
+		mask-position: center;
+		-webkit-mask-size: contain;
+		-webkit-mask-repeat: no-repeat;
+		-webkit-mask-position: center;
+	}
+
+	.resource-heading {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		color: var(--accent);
+		margin-top: 0;
+		margin-bottom: 0.5em;
+		text-align: center;
+	}
+
+	.resource-card p {
+		font-size: clamp(1em, 2vw, 1.1em);
+		margin-bottom: 0;
+		line-height: 1.6;
+		text-align: center;
+		flex-grow: 1;
+	}
+	
+	/* Final CTA Section */
+	.cta-section {
+		text-align: center;
+		margin-top: 4em;
+		padding: 2.5em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		color: var(--accent);
+	}
+	
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+	.cta-section p {
+		margin-bottom: 1.5em;
+	}
+
+	.cta-button {
+		display: inline-block;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+
+	@media (min-width: 768px) {
+		.resources-container {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>
+===== FILE: .\src\pages\science-resources.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+
+<html lang="en">
+<head>
+<BaseHead title="Science Resources | New Leaf Academy" description="Discover our curated collection of resources for Science to help you learn and revise effectively." />
+</head>
+<body>
+<Header />
+<main>
+<div class="resource-intro-container">
+<h1>Science Resources</h1>
+<p>
+Science comes to life with practical application. Our hand-picked resources cover the <strong>AQA and OCR</strong> specifications, helping you master <strong>Required Practicals</strong>, biological principles, and the laws of physics.
+</p>
+</div>
+
+		<div class="resources-container">
+			<section class="resource-section">
+                    <h2 class="resource-heading">TedEd Science Videos</h2>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>How I Teach Kids to Love Science - Cesar Harada</strong>
+                            <p>A great video to show how science could be engaging and fun.</p>
+                            <a href="https://www.youtube.com/watch?v=jAemh_JxgOk" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Teach Science Like Sports - Ron Dantowitz</strong>
+                            <p>How curiosity can lead kids into science.</p>
+                            <a href="https://www.youtube.com/watch?v=Jo0kKNxsBho" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Teaching science: we're doing it wrong - Danny Doucette</strong>
+                            <p>The problems with current science education, and how it could be better.</p>
+                            <a href="https://www.youtube.com/watch?v=5duz42kHqPs" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Hey science teachers -- make it fun - Tyler DeWitt</strong>
+                            <p>Exciting ideas for how science can be enjoyable for all students.</p>
+                            <a href="https://www.youtube.com/watch?v=9r3yGCq4InA" class="resource-link">Watch Now â†’</a>
+                        </li>
+                    </ul>
+                </section>
+                <section class="resource-section">
+                    <h2 class="resource-heading">Interesting Science Channels</h2>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>Vsauce</strong>
+                            <p>Engaging videos that make science and maths a subject of wonder.</p>
+                            <a href="https://www.youtube.com/@Vsauce" class="resource-link">Watch Now â†’</a>
+                        </li>
+                        <li>
+                            <strong>Veritasium</strong>
+                            <p>Full of experiments and visualisations of scienctific and mathetmatical concepts.</p>
+                            <a href="https://www.youtube.com/veritasium" class="resource-link">Watch Now â†’</a>
+                        </li>
+                    </ul>
+                </section>
+			
+		</div>
+
+		<div class="cta-section">
+			<h2>Need Personalized Science Help?</h2>
+			<p>Looking for 1-to-1 GCSE Science or A-Level Physics &amp; Chemistry tuition? Book a free consultation with Dan today.</p>			
+			<a href="/consultations/" class="cta-button">
+				Book Your Free Consultation
+			</a>
+		</div>
+	</main>
+	<Footer />
+</body>
+</html>
+
+<style>
+main {
+color: var(--accent);
+max-width: 900px;
+margin: 2em auto;
+padding: 0 1em;
+box-sizing: border-box;
+}
+
+.resource-intro-container {
+	text-align: center;
+	margin-bottom: 3em;
+	color: var(--accent-light)
+}
+
+.resource-intro-container h1 {
+	font-size: clamp(1.8em, 5vw, 2.5em);
+	margin-bottom: 0.5em;
+	color: var(--accent-light)
+}
+
+.resource-intro-container p {
+	max-width: 700px;
+	margin: 0 auto;
+	font-size: clamp(1em, 2vw, 1.1em);
+	line-height: 1.7;
+}
+
+.resources-container {
+	display: grid;
+	gap: 2.5em;
+	padding: 0 1em;
+}
+
+.resource-section {
+	border-bottom: 2px solid var(--gray-light);
+	padding-bottom: 2em;
+}
+
+.resource-section:last-of-type {
+	border-bottom: none;
+}
+
+.resource-heading {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	color: var(--accent-light);
+	margin-top: 0;
+	margin-bottom: 1em;
+	text-align: center;
+}
+
+.resource-list {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1.5em;
+}
+
+.resource-list li {
+	background-color: var(--card-bg-color);
+	padding: 1.5em;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	background-color: white;
+}
+
+.resource-list li strong {
+	display: block;
+	font-size: clamp(1.1em, 2.5vw, 1.25em);
+	color: var(--accent);
+	margin-bottom: 0.5em;
+}
+
+.resource-list li p {
+	margin: 0 0 1em;
+	font-size: clamp(1em, 2vw, 1.1em);
+}
+
+.resource-link {
+	color: var(--accent-pop);
+	font-weight: bold;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.resource-link:hover {
+	color: var(--accent-dark);
+	text-decoration: underline;
+}
+
+/* Final CTA Section */
+.cta-section {
+	text-align: center;
+	margin-top: 4em;
+	padding: 2.5em;
+	background-color: white;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	color: var(--accent);
+}
+
+.cta-section h2 {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	margin-top: 0;
+	color: var(--accent);
+}
+.cta-section p {
+    margin-bottom: 1.5em;
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 1em 2em;
+	background-color: var(--accent-pop);
+	color: white;
+	font-weight: bold;
+	text-decoration: none;
+	border-radius: 8px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+	.resources-container {
+		grid-template-columns: repeat(1, 1fr);
+	}
+}
+</style>
+===== FILE: .\src\pages\subjects.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+
+// Import the images for each subject card
+import entranceExamImage from '../assets/11+13+.jpg';
+import gcseImage from '../assets/gcse.jpg';
+import alevelImage from '../assets/alevel.jpg';
+---
+<!doctype html>
+
+<html lang="en">
+<head>
+	<BaseHead
+		title="Subjects & Exam Levels (11+, GCSE & A-Level) | New Leaf Academy"
+		description="1-to-1 online tutoring in Maths, Further Maths, Physics, Chemistry, and Combined/Triple Science across AQA, Edexcel, OCR, CCEA, WJEC & IB."
+	/>
+</head>
+<body>
+<Header />
+<main>
+<h1>Subjects</h1>
+<p class="intro-text">
+I teach Mathematics and Sciences across all major UK exam boards. If you don't see your subject or exam board offered here please feel free to ask and I'll let you know how I can help.
+</p>
+
+		<div class="subjects-container">
+			<div class="subject-card">
+				<div class="card-image-wrapper">
+					<Image
+						src={entranceExamImage}
+						alt="11+ and 13+ Maths and Non-Verbal Reasoning exam preparation"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
+						format="webp"
+						loading="eager"
+						fetchpriority="high"
+						decoding="sync"
+					/>
+				</div>	
+				<div class="card-content">
+					<h2>Entrance Exams (11+ & 13+)</h2>
+					<p>Comprehensive preparation for selective school admissions, building core skills and exam technique.</p>
+					<ul class="subject-list">
+						<li>Mathematics</li>
+						<li>Non-Verbal Reasoning</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="subject-card">
+				<div class="card-image-wrapper">
+					<Image
+						src={gcseImage}
+						alt="GCSE Maths and Triple/Combined Science tutoring"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
+						format="webp"
+						loading="eager"
+					/>
+				</div>
+				<div class="card-content">
+					<h2>GCSE</h2>
+					<p>Targeted support for <strong>AQA, Edexcel, OCR, CCEA & WJEC</strong> curriculums to help students excel in their GCSEs and build a strong foundation for future studies.</p>
+					<ul class="subject-list">
+						<li>Mathematics (Foundation & Higher)</li>
+						<li>Further Mathematics</li>
+						<li>Triple Science (Biology, Chemistry, Physics)</li>
+						<li>Combined Science</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="subject-card">
+				<div class="card-image-wrapper">
+					<Image
+						src={alevelImage}
+						alt="A-Level Maths, Further Maths, Physics and Chemistry tutoring"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
+						format="webp"
+						loading="eager"
+					/>
+				</div>
+				<div class="card-content">
+					<h2>A-Level</h2>
+					<p>In-depth, specialist tutoring for <strong>AQA, Edexcel, OCR, CCEA & WJEC</strong> A-Level students aiming to achieve top grades for university and beyond. IB Mathematics and Physics support is also available.</p>
+					<ul class="subject-list">
+						<li>Mathematics</li>
+						<li>Further Mathematics</li>
+						<li>Physics</li>
+						<li>Chemistry</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="cta-section">
+				<h2>Ready to Start?</h2>
+				<p>Personalised one-to-one support is ready to help your child build confidence. Book a free consultation to get started!</p>
+				<a href="/consultations/" class="cta-button">
+					Book Your Free Consultation and Taster Session
+				</a>
+			</div>
+</main>
+<Footer />
+</body>
+</html>
+
+<style>
+:root {
+--card-bg-color: #f9f9f9;
+--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+--tag-bg-color: #e9eafc;
+--exam-board-tag-bg: #d0e7ff;
+--border-color: #e9eafc;
+}
+
+main {
+	max-width: 1500px;
+	margin: 2em auto;
+	padding: 0 2em;
+	box-sizing: border-box;
+	color: var(--accent-light);
+}
+
+h1, .intro-text {
+	text-align: center;
+	color: var(--accent-light);
+}
+
+.intro-text {
+	max-width: 700px;
+	margin: 0 auto 2.5em;
+	font-size: 1.1rem;
+}
+
+.subjects-container {
+	display: grid;
+	gap: 2em;
+	grid-template-columns: 1fr;
+	align-items: stretch;
+}
+
+.subject-card {
+	background-color: white;
+	padding: 0;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	border: 1px solid var(--border-color);
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	color: var(--accent);
+	overflow: hidden;
+}
+
+.card-image-wrapper {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+}
+
+.card-image-wrapper :global(img) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.card-content {
+	padding: 2.5em;
+	flex-grow: 1;
+}
+
+.subject-card h2 {
+	color: var(--accent);
+	margin-top: 0;
+	font-size: clamp(1.5em, 4vw, 1.8em);
+}
+
+.subject-card p {
+	margin-bottom: 1.5em;
+	color: var(--accent);
+}
+
+.subject-list {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	justify-content: center;
+}
+
+.subject-list li {
+	background-color: var(--tag-bg-color);
+	color: var(--accent);
+	padding: 0.5em 1em;
+	border-radius: 20px;
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
+.exam-boards-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin-bottom: 1.5em;
+	justify-content: center;
+}
+
+.exam-board-tag {
+	background-color: var(--exam-board-tag-bg);
+	color: var(--accent);
+	padding: 0.3em 0.8em;
+	border-radius: 15px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	border: 1px solid #c0d7f0;
+}
+
+.price-section {
+	padding: 1.5em 2.5em 2.5em;
+	margin-top: auto;
+	border-top: 1px solid var(--border-color);
+}
+
+.price {
+	font-family: 'Libre Baskerville', sans-serif;
+	font-size: clamp(2.5em, 6vw, 4em);
+	font-weight: bold;
+	color: var(--accent-pop);
+	margin-bottom: 0.25em;
+}
+
+.per-hour {
+	font-size: 0.4em;
+	font-weight: 500;
+	color: var(--accent);
+	display: inline-block;
+	vertical-align: super;
+}
+
+.price-note {
+	font-size: 0.9rem !important;
+	color: var(--accent);
+	margin: 0;
+	opacity: 0.8;
+}
+
+.cta-section {
+	text-align: center;
+	padding: 2.5em;
+	background-color: white;
+	border-radius: 12px;
+	box-shadow: var(--box-shadow);
+	color: var(--accent);
+	max-width: 900px;
+	margin: 4em auto 0;
+}
+
+.cta-section h2 {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	margin-top: 0;
+	color: var(--accent);
+}
+.cta-section p {
+	margin-bottom: 1.5em;
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 1em 2em;
+	background-color: var(--accent-pop);
+	color: white;
+	font-weight: bold;
+	text-decoration: none;
+	border-radius: 8px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 1200px) {
+	.subjects-container {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+</style>
+===== FILE: .\src\pages\thank-you.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<BaseHead
+			title="Thank You | New Leaf Academy"
+			description="Your enquiry has been sent to Dan at New Leaf Academy."
+			noindex={true}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="thank-you-card">
+				<h1>Thank You!</h1>
+				<p>Your message has been sent. I'll review your details and get back to you shortly.</p>
+				<a href="/" class="home-link">â† Back to Home</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		max-width: 640px;
+		margin: 3em auto;
+		padding: 0 1em;
+	}
+	.thank-you-card {
+		background: white;
+		color: var(--accent);
+		padding: 2.5em 2em;
+		border-radius: 12px;
+		box-shadow: var(--card-shadow);
+		text-align: center;
+	}
+	.thank-you-card h1 {
+		margin-top: 0;
+	}
+	.home-link {
+		display: inline-block;
+		margin-top: 1.25em;
+		padding: 0.8em 1.6em;
+		background-color: var(--accent-pop);
+		color: white;
+		border-radius: 8px;
+		font-weight: bold;
+		text-decoration: none;
+	}
+	.home-link:hover {
+		color: white;
+		opacity: 0.92;
+	}
+</style>
+===== FILE: .\src\pages\why-choose-us.astro =====
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+// Import the images for this page
+import chooseUs1 from '../assets/resultsday.webp';
+import chooseUs2 from '../assets/safeguarding.jpg';
+import chooseUs3 from '../assets/confidence.png';
+import chooseUs4 from '../assets/shakehands.jpeg';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<BaseHead title="Why Choose Us?"
+ description="Learn about the key benefits of New Leaf Academy's personalized tutoring services."
+ />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<Header />
+<main>
+<h1>Why Choose Us?</h1>
+<p class="intro-text">
+At New Leaf Academy, we believe every student has the potential to exceed expectations, whether that's put on them by themselves or by their school. We understand that in a traditional classroom, itâ€™s easy for individual needs to be overlooked. Thatâ€™s why we do more than just teach; we build confidence, inspire curiosity, and tailor our approach to fit each unique learner. Our commitment is to create a supportive and effective environment where your child can reach their potential. </p>
+<h2>Our Commitment to Your Success:</h2>
+
+<div class="benefits-grid">
+	<div class="benefit-row">
+		<div class="text-column">
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5-10 5 10 5 10-5z"></path><path d="M6 12v5c0 1.7 1.3 3 3 3h6c1.7 0 3-1.3 3-3v-5"></path></svg>
+				</div>
+				<div class="text-container">
+					<strong>Proven Results & Dedicated 1-to-1 Tutoring:</strong>
+					<p>We have a strong track record of helping students achieve top grades. Every session is delivered directly by a specialist educator with deep subject mastery and a commitment to your child's progress.</p>
+				</div>
+			</div>
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13V11z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+				</div>
+				<div class="text-container">
+					<strong>Free, No-Obligation Consultation:</strong>
+					<p>We want to ensure we're the perfect fit for your family. That's why we offer a complimentary consultation to discuss your child's needs, answer your questions, and introduce you to our approach before you commit.</p>
+				</div>
+			</div>
+			
+		</div>
+		<div class="image-column">
+        {/* === Image 1: Load Eagerly === */}
+        <Image
+          src={chooseUs1}
+          alt="A friendly tutor helping a student online"
+          class="benefit-image"
+          format="webp"      
+          quality={70}        
+          loading="eager"     
+          sizes="(min-width: 1024px) 600px, 0px" 
+		  decoding="async"
+        />
+      </div>
+    </div>
+
+	<div class="benefit-row">
+		<div class="image-column">
+        {/* === Image 2: Load Lazily === */}
+        <Image
+          src={chooseUs2}
+          alt="A chart showing student progress"
+          class="benefit-image"
+          format="webp"      
+          quality={70}        
+          loading="eager"     
+          sizes="(min-width: 1024px) 600px, 0px" 
+		  decoding="async"
+          />
+      </div>
+		<div class="text-column">
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+				</div>
+				<div class="text-container">
+					<strong>Safety-First Approach:</strong>
+					<p>Your child's safety is our top priority. Sessions are delivered with a current DBS check and safeguarding standards in place, so you can have complete peace of mind.</p>
+				</div>
+			</div>
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m4.93 17.66 1.41-1.41"></path><path d="m17.66 4.93 1.41-1.41"></path>
+					</svg>
+				</div>
+				<div class="text-container">
+					<strong>A Fresh, Unconventional Approach:</strong>
+					<p>Teaching is built around adapting to each student's unique needs rather than forcing a rigid classroom moldâ€”using clear analogies, structured scaffolding, and a pace that fits.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="benefit-row">
+		<div class="text-column">
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+				</div>
+				<div class="text-container">
+					<strong>Fostering Lifelong Confidence:</strong>
+					<p>Our goal extends beyond exam results. We work to transform a student's relationship with learning, turning anxiety and self-doubt into curiosity and unshakeable confidence that will serve them long after their time with us.</p>
+				</div>
+			</div>
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+				</div>
+				<div class="text-container">
+					<strong>Empathetic & Personalized Learning:</strong>
+					<p>We have hands-on experience supporting students with neurodivergence, SEND, and other learning differences. Every session is a calm, supportive space where students feel understood and confident.</p>
+				</div>
+			</div>
+		</div>
+		<div class="image-column">
+        {/* === Image 3: Load Lazily === */}
+         <Image
+           src={chooseUs3}
+           alt="A student smiling and feeling confident"
+           class="benefit-image"
+           format="webp"      
+           quality={70}        
+           loading="lazy"      
+           sizes="(min-width: 1024px) 600px, 0px" 
+		   decoding="async"
+           />
+       </div>
+    </div>
+
+	<div class="benefit-row">
+		<div class="image-column">
+        {/* === Image 4: Load Lazily === */}
+        <Image
+          src={chooseUs4}
+          alt="An online tutoring session with digital notes"
+          class="benefit-image"
+          format="webp"      
+          quality={70}        
+          loading="lazy"      
+          sizes="(min-width: 1024px) 600px, 0px" 
+		  decoding="async"
+          />
+      </div>
+		<div class="text-column">
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+				</div>
+				<div class="text-container">
+					<strong>Collaborative Parent Partnership:</strong>
+					<p>We believe in keeping you in the loop. You have direct contact to check in on your child's progress, strengths, and next steps, ensuring we're working together as a team.</p>
+				</div>
+			</div>
+			<div class="benefit-item">
+				<div class="icon-container">
+					<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect><path d="m17 10 5-5v14l-5-5"></path></svg>
+				</div>
+				<div class="text-container">
+					<strong>Flexible Learning & AI-Powered Notes:</strong>
+					<p>To reinforce learning and aid with revision, we offer the option to record each session. This is accompanied by AI-generated notes with timestamps, which allows students to quickly access key moments and revisit topics at their convenience.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="cta-section">
+<h2>Still Need Help?</h2>
+<p>Personalised one-to-one support is ready to help your child build confidence. Book a free consultation to get started today!</p>
+<a href="/consultations" class="cta-button">
+Book Your Free Consultation and Taster Session
+</a>
+</div>
+</main>
+<Footer />
+</body>
+</html>
+<style>
+:root {
+--primary-color: var(--accent);
+--text-color: var(--accent);
+--card-bg-color: #f9f9f9;
+--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+main {
+	max-width: 1200px; /* Widen for new layout */
+	margin: 2em auto;
+	padding: 0 1em;
+	box-sizing: border-box;
+}
+
+h1, .intro-text, h2 {
+	text-align: center;
+	color: var(--accent-light);
+}
+
+.intro-text {
+	max-width: 800px;
+	margin: 0 auto 1em;
+}
+
+h2 {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	margin-top: 2em;
+	margin-bottom: 1.5em;
+}
+
+p {
+	color: var(--accent-light);
+	font-size: clamp(1em, 2vw, 1.1em);
+}
+
+.text-column {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
+}
+
+.benefit-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.5em;
+	line-height: 1.5;
+	background-color: var(--card-bg-color);
+	padding: 1.5em;
+	border-radius: 10px;
+	box-shadow: var(--box-shadow);
+	word-break: break-word;
+	color: var(--accent);
+}
+
+.icon-container {
+	flex-shrink: 0;
+	color: var(--primary-color);
+}
+
+.icon-container svg {
+	width: 48px;
+	height: 48px;
+}
+
+.text-container strong {
+	display: block;
+	font-size: clamp(1.1em, 2.5vw, 1.2em);
+	margin-bottom: 0.5em;
+}
+
+.text-container p {
+	margin: 0;
+	color: var(--accent);
+}
+
+/* New Grid Styles */
+.image-column {
+	display: none; /* Hide images on mobile */
+}
+
+.benefit-row {
+	margin-bottom: 3em;
+}
+
+@media (min-width: 1024px) {
+	.benefit-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+		gap: 3em;
+	}
+
+	.image-column {
+		display: block;
+	}
+
+	/* This reverses the order for the second and fourth rows */
+	.benefit-row:nth-child(2) .image-column,
+	.benefit-row:nth-child(4) .image-column {
+		order: -1;
+	}
+
+	.benefit-image {
+		width: 100%;
+		height: auto;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+}
+
+
+/* CTA Section */
+.cta-section {
+	text-align: center;
+	margin: 4em auto 0;
+	padding: 2.5em;
+	background-color: white;
+	border-radius: 12px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	color: var(--text-color);
+	max-width: 900px;
+}
+
+.cta-section h2 {
+	font-size: clamp(1.5em, 4vw, 1.8em);
+	margin-top: 0;
+	color: var(--primary-color);
+}
+.cta-section p {
+	margin-bottom: 1.5em;
+	color: var(--accent);
+}
+
+.cta-button {
+	display: inline-block;
+	padding: 1em 2em;
+	background-color: var(--accent-pop);
+	color: white;
+	font-weight: bold;
+	text-decoration: none;
+	border-radius: 8px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+</style>
+===== FILE: .\src\pages\blog\dan-teaching-award.astro =====
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
+import teachingAward1 from '../../assets/teaching-award-1.jpg';
+import teachingAward2 from '../../assets/teaching-award-2.jpg';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Dan's Teaching Excellence Award | New Leaf Academy" description="Read about Dan's journey to receiving an award for exceptional teaching from the Thai Ministry of Education." />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>My Teaching Excellence Award</h1>
+			<p class="intro-text">
+				A significant moment in my journey as an educator was receiving an award for exceptional teaching from the Thai Ministry of Education. It was a proud moment and a wonderful confirmation that I was truly on the right path.
+			</p>
+
+			<div class="blog-post-container">
+				<article>
+					<p>
+						After two fulfilling years working for an EFL school in Chiang Mai, I was incredibly honoured to be nominated by the school for an award from the Thai Ministry of Education. It came as a wonderful surprise, and I was later selected for my dedication and passion for teaching. I've always believed in constantly improving, so I regularly sought advice from my peers and more experienced colleagues, and I spent a great deal of time preparing for lessons and trialling new techniques.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={teachingAward2}
+							alt="Dan holding his teaching award certificate"
+							widths={[300, 600, 900]}
+							sizes="(max-width: 600px) 100vw, 600px"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<p>
+						To have this commitment recognised first by the school, and then by the Thai Ministry of Education when I was presented with the award, was truly special. It was a proud moment for me and felt like a powerful confirmation that I was genuinely on the right path in life. Seeing my efforts acknowledged in such a significant way made all the hard work feel incredibly worthwhile. This experience certainly fueled my passion further and reinforced my belief in the impact dedicated teaching can have.
+					</p>
+					<div class="image-wrapper">
+						<Image
+							src={teachingAward1}
+							alt="Dan receiving a teaching award"
+							widths={[300, 600, 900]}
+							sizes="(max-width: 600px) 100vw, 600px"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+				</article>
+			</div>
+			<div class="cta-section">
+				<h2>Inspired by Dedicated Teaching?</h2>
+				<p>My commitment to continuous improvement and effective teaching is at the heart of New Leaf Academy. Book a free consultation to see how our passion can benefit your child's learning.</p>
+				<a href="/consultations" class="cta-button">
+					Book Your Free Consultation and Taster Session	
+				</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		color: var(--accent-light); /* Default text color is light */
+		max-width: 900px;
+		margin: 2em auto;
+		padding: 0 1em;
+		box-sizing: border-box;
+	}
+
+	h1 {
+		font-size: clamp(1.8em, 5vw, 2.5em);
+		margin-bottom: 0.5em;
+		text-align: center;
+		color: var(--accent-light); /* Title is light */
+	}
+
+	.intro-text {
+		max-width: 700px;
+		margin: 0 auto 3em;
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.7;
+		text-align: center;
+		color: var(--accent-light); /* Intro text is light */
+	}
+
+	.blog-post-container {
+		background-color: white;
+		color: var(--accent); /* Text inside the box is dark blue */
+		padding: 2.5em;
+		border-radius: 12px;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	}
+
+	article p {
+		font-size: clamp(1em, 2vw, 1.1em);
+		line-height: 1.8;
+		margin-bottom: 1.5em;
+		color: var(--accent); /* Paragraphs inside the box are dark blue */
+	}
+
+	.image-wrapper {
+		margin: 2em auto;
+		max-width: 600px;
+		text-align: center;
+	}
+
+	.image-wrapper :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	}
+	
+	/* Final CTA Section */
+	.cta-section {
+		text-align: center;
+		margin-top: 4em;
+		padding: 2.5em;
+		background-color: white;
+		border-radius: 12px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		color: var(--accent);
+	}
+	
+	.cta-section h2 {
+		font-size: clamp(1.5em, 4vw, 1.8em);
+		margin-top: 0;
+		color: var(--accent);
+	}
+	.cta-section p {
+        margin-bottom: 1.5em;
+    }
+
+	.cta-button {
+		display: inline-block;
+		padding: 1em 2em;
+		background-color: var(--accent-pop);
+		color: white;
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 8px;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.cta-button:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	}
+
+</style>
+===== FILE: .\src\styles\global.css =====
+/*
+  The CSS in this style tag is based off of Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
+  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+*/
+
+/* --- GLOBAL CSS VARIABLES --- */
+:root {
+  --accent: #345bb6;
+  --accent-dark: #162293;
+  --accent-pop: #237a16; /* Adjusted from #2b8f1d for 5.37:1 WCAG AA contrast with white text */
+  --accent-light: #f2f9ff;
+  --card-bg-color: #f9f9f9;
+  --border-color: #e9eafc;
+  --card-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --gray: 96, 115, 159;
+  --gray-light: 229, 233, 240;
+  --gray-dark: 34, 41, 57;
+  --gray-gradient: rgba(var(--gray-light), 50%), #fff;
+  --background-blue: #e1f1fc;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --header-height: 4.5rem;
+}
+
+/* Metric-matched system fallbacks to minimize layout shift during swap */
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial"), local("Helvetica Neue"), sans-serif;
+  size-adjust: 100.5%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Libre Baskerville Fallback";
+  src: local("Georgia"), local("Times New Roman"), serif;
+  size-adjust: 107%;
+  ascent-override: 91%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-v17-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-v17-latin-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-v17-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* --- GLOBAL HTML ELEMENT STYLES & FONT ASSIGNMENTS --- */
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Atkinson", "Atkinson Fallback", system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: linear-gradient(to bottom, #1a3587, #406e7d);
+  min-height: 100svh;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  color: rgb(var(--gray-dark));
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: 720px; /* Constrain main content width */
+  margin: auto;
+  padding: 3em 1em; /* Padding for content */
+}
+
+/* Headings: Libre Baskerville */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+  margin: 0 0 0.5rem 0;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+/* Specific elements that should also use Libre Baskerville */
+.site-title,
+.tagline {
+  font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+}
+
+h1 {
+  font-size: 3.052em;
+  color: var(--accent);
+}
+h2 {
+  font-size: 2.441em;
+}
+h3 {
+  font-size: 1.953em;
+}
+h4 {
+  font-size: 1.563em;
+}
+h5 {
+  font-size: 1.25em;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none; /* Remove underline by default */
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--accent-dark);
+}
+
+p {
+  margin-bottom: 1em;
+}
+.prose p { /* For content generated from Markdown, if applicable */
+  margin-bottom: 2em;
+}
+
+textarea {
+  width: 100%;
+  font-size: 16px;
+}
+input {
+  font-size: 16px;
+}
+table {
+  width: 100%;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+code {
+  padding: 2px 5px;
+  background-color: rgb(var(--gray-light));
+  border-radius: 2px;
+  font-family: "Atkinson", monospace; /* Ensure code blocks use a readable monospaced font or Atkinson */
+}
+pre {
+  padding: 1.5em;
+  border-radius: 8px;
+  background-color: rgb(var(--gray-light));
+  overflow-x: auto; /* Allow scrolling for long code lines */
+}
+pre > code {
+  all: unset; /* Reset inner code tag styles for pre-formatted blocks */
+}
+blockquote {
+  border-left: 4px solid var(--accent);
+  padding: 0 0 0 20px;
+  margin: 0px;
+  font-size: 1.333em;
+  color: rgb(var(--gray-dark));
+}
+hr {
+  border: none;
+  border-top: 1px solid rgb(var(--gray-light));
+  margin: 2em 0;
+}
+
+/* --- ACCESSIBILITY --- */
+.sr-only {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px 1px 1px 1px);
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) { /* Changed from 720px for consistency */
+  body {
+    font-size: 16px; /* Adjust body font size for smaller screens */
+  }
+  main {
+    padding: 1em;
+  }
+  h1 {
+    font-size: 2.5em; /* Smaller h1 on mobile */
+  }
+  h2 {
+    font-size: 2em;
+  }
+  h3 {
+    font-size: 1.6em;
+  }
+}

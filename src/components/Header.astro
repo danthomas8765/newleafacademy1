@@ -1,53 +1,49 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import { SITE_TITLE } from '../consts';
-import { Image } from 'astro:assets';
-import logoImage from '../assets/logo.svg';
+import { SITE_BRAND } from '../consts';
 ---
 <div class="sticky-bar">
-    <p>🚀 <strong>Coming Soon:</strong> Affordable Small Group Tuition for Maths & Science.</p>
-    <a href="/contact/?interest=group" class="sticky-btn">Register Interest</a>
+  <p>🚀 <strong>Coming Soon:</strong> Affordable Small Group Tuition for Maths &amp; Science.</p>
+  <a href="/contact/?interest=group" class="sticky-btn">Register Interest</a>
 </div>
 
 <header>
-    
-    <nav>
-        <div class="logo-container">
-            <a href="/">
-                <Image
-                    src={logoImage}
-                    alt="New Leaf Academy Logo"
-                    class="logo"
-                    width={150}
-                    height={150}
-                    loading="eager"
-                    format="webp"
-                />
-                <span class="site-title">{SITE_TITLE}</span>
-            </a>
-        </div>
+  <nav>
+    <div class="logo-container">
+      <a href="/">
+        <img
+          src="/logo.svg"
+          alt="New Leaf Academy Logo"
+          class="logo"
+          width="40"
+          height="40"
+          decoding="sync"
+        />
+        <span class="site-title">{SITE_BRAND}</span>
+      </a>
+    </div>
 
-        <div class="nav-links">
-            <div class="internal-links">
-                <HeaderLink href="/">Home</HeaderLink>
-                <HeaderLink href="/subjects/">Subjects</HeaderLink>
-                <HeaderLink href="/tutors/">Tutors</HeaderLink>
-                <HeaderLink href="/how-it-works/">How it Works</HeaderLink>
-                <HeaderLink href="/why-choose-us/">Why Choose Us?</HeaderLink>
-                <HeaderLink href="/resources/">Resources</HeaderLink>
-                <HeaderLink href="/contact/">Contact Us</HeaderLink>
-                <HeaderLink href="/about/">About</HeaderLink>
-                <HeaderLink href="/FAQs/">FAQs</HeaderLink>
-            </div>
-            <div class="social-links">
-                <a href="https://www.facebook.com/newleafacademyuk" target="_blank" aria-label="Facebook">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-                </a>
-                <a href="https://wa.me/447599511507" target="_blank" aria-label="WhatsApp">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                </a>
-            </div>
-        </div>
+    <div class="nav-links">
+      <div class="internal-links">
+        <HeaderLink href="/">Home</HeaderLink>
+        <HeaderLink href="/subjects/">Subjects</HeaderLink>
+        <HeaderLink href="/dan-thomas/">Meet Dan</HeaderLink>
+        <HeaderLink href="/how-it-works/">How It Works</HeaderLink>
+        <HeaderLink href="/why-choose-us/">Why New Leaf?</HeaderLink>
+        <HeaderLink href="/resources/">Resources</HeaderLink>
+        <HeaderLink href="/about/">About</HeaderLink>
+        <HeaderLink href="/faqs/">FAQs</HeaderLink>
+        <HeaderLink href="/contact/">Contact</HeaderLink>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/newleafacademyuk" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        </a>
+        <a href="https://wa.me/447599511507" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </a>
+      </div>
+    </div>
 
         <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
             <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
@@ -71,7 +67,7 @@ fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke
         width: 100%;
         /* Ensure it sits above the nav */
         position: relative; 
-        z-index: 1002;
+        z-index: 998;
     }
 
     .sticky-bar p {
@@ -178,7 +174,7 @@ fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke
     }
 
     .internal-links > :global(a) {
-        font-family: 'Libre Baskerville', serif;
+        font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
         white-space: nowrap;
         /* ✅ DYNAMIC FONT SIZE FOR NAV LINKS - Adjusted for more aggressive shrink */
         font-size: clamp(0.65em, 0.8vw + 0.2em, 1.2em); /* Min 0.65em, Max 1.2em */
@@ -233,7 +229,7 @@ fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke
         border: none;
         cursor: pointer;
         padding: 0;
-        z-index: 1001;
+        z-index: 1002;
         color: var(--accent);
         flex-shrink: 0; /* Don't let toggle shrink */
         margin-left: 1em; /* Space between social links/nav-links and toggle */
@@ -273,8 +269,8 @@ fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke
 			transition: transform 0.3s ease-in-out, visibility 0.3s;
 			visibility: hidden;
 			box-shadow: -4px 0 15px rgba(0,0,0,0.1);
-			z-index: 999;
-			padding-top: 1.5em; /* ✅ Add padding at the top */
+			z-index: 1001; 
+            padding-top: 4.5em;
 			overflow-y: auto; /* ✅ Allow vertical scrolling */
             padding-bottom: 1.5em; /* Add padding at the bottom for scroll space */
             box-sizing: border-box; /* Ensure padding is included in height */

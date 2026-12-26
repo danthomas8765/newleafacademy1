@@ -2,20 +2,62 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{
+			'@type': 'Question',
+			name: 'How do online tutoring sessions work for my child?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Every journey starts with a free consultation and 30-minute taster session to understand your child’s goals, exam board, and learning style. Lessons are 1-to-1 via Google Meet and tailored around their pace.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Do you hold an Enhanced DBS check?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Yes. All sessions are delivered directly by Dan Thomas with a current Enhanced DBS check in place.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'How long is a typical tutoring session?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Standard sessions are 60 minutes long, with extended sessions available for A-Level subjects or intensive exam revision.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Which UK exam boards do you cover?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Lessons are aligned with AQA, Edexcel, OCR, CCEA, WJEC, and IB specifications across 11+, KS3, GCSE, and A-Level Maths and Sciences.',
+			},
+		},
+	],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 	<head>
-		<BaseHead title="Frequently Asked Questions | New Leaf Academy" description="Find answers to common questions about New Leaf Academy's tutoring services." />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<BaseHead
+			title="Online Tutoring FAQs (Pricing, DBS & Exam Boards) | New Leaf Academy"
+			description="Answers to common parent questions about 1-to-1 online Maths and Science tutoring with Dan Thomas—including free taster sessions, Enhanced DBS, exam boards, and billing."
+			schema={faqSchema}
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
 			<h1>Frequently Asked Questions</h1>
 			<p class="intro-text">
-				We know you have questions, and we're here to provide clear answers. Below are some of the most common inquiries from parents. If there's anything else you'd like to know, please don't hesitate to reach out.
+				I know you have questions, and I'm here to provide clear answers. Below are some of the most common inquiries from parents. If there's anything else you'd like to know, please don't hesitate to reach out.
 			</p>
 
 			<div class="faq-container">
@@ -26,7 +68,7 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>How do sessions work for my child?</summary>
 					<div class="faq-answer">
-						<p>During our initial free consultation and taster session, we take the time to understand your child's specific academic needs, learning style, and personality. Every session is tailored directly around how they learn best, building confidence and exam technique at a pace that suits them.</p>
+						<p>During our initial free consultation and taster session, I take the time to understand your child's specific academic needs, learning style, and personality. Every session is tailored directly around how they learn best, building confidence and exam technique at a pace that suits them.</p>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -38,7 +80,7 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>How long is a typical tutoring session?</summary>
 					<div class="faq-answer">
-						<p>Our standard sessions are 60 minutes long. We find this provides the perfect amount of time to review previous topics, tackle new concepts, and set goals for the next session without overwhelming the student. We can, however, discuss longer sessions for A-Level students or intensive revision if needed.</p>
+						<p>Our standard sessions are 60 minutes long. I find this provides the perfect amount of time to review previous topics, tackle new concepts, and set goals for the next session without overwhelming the student. I can, however, discuss longer sessions for A-Level students or intensive revision if needed.</p>
 					</div>
 				</details>
 				<details class="faq-item">
@@ -61,19 +103,19 @@ import Footer from '../components/Footer.astro';
 				<details class="faq-item">
 					<summary>How much do your sessions cost?</summary>
 					<div class="faq-answer">
-						<p>Rates vary depending on the subject and academic level. Please get in touch for a detailed price list, which we are happy to discuss during your free, no-obligation consultation.</p>
+						<p>Rates vary depending on the subject and academic level. Please get in touch for a detailed price list, which I am happy to discuss during your free, no-obligation consultation.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>How is payment handled?</summary>
 					<div class="faq-answer">
-						<p>Payments are made by direct bank transfer via invoice from New Leaf Academy. To keep scheduling straightforward, we ask that payments are settled within 7 days of invoicing, with friendly reminders sent as needed.</p>
+						<p>Payments are made by direct bank transfer via invoice from New Leaf Academy. To keep scheduling straightforward, I ask that payments are settled within 7 days of invoicing, with friendly reminders sent as needed.</p>
 					</div>
 				</details>
 				<details class="faq-item">
 					<summary>What is your cancellation policy?</summary>
 					<div class="faq-answer">
-						<p>We know that family life is busy and plans can change. If your child cannot attend a scheduled session, we will do our best to find a suitable alternative time, provided you give at least 24 hours' notice.</p>
+						<p>I know that family life is busy and plans can change. If your child cannot attend a scheduled session, I will do my best to find a suitable alternative time, provided you give at least 24 hours' notice.</p>
 					</div>
 				</details>
 
@@ -98,7 +140,7 @@ import Footer from '../components/Footer.astro';
 			<div class="cta-section">
 				<h2>Still Have Questions?</h2>
 				<p>Your questions are important to us. If there's anything else you'd like to discuss, we'd love to hear from you. Book a friendly, no-obligation chat today.</p>
-				<a href="/consultations" class="cta-button">
+				<a href="/consultations/" class="cta-button">
 					Book Your Free Consultation and Taster Session
 				</a>
 			</div>

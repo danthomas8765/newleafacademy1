@@ -1,74 +1,175 @@
 ---
-// 1. Import global styles and constants for site-wide defaults
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getImage } from 'astro:assets';
+import { SITE_BRAND, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import defaultOgSource from '../assets/webpic.png';
+import danHeadshotSource from '../assets/danthomas.jpg';
 
-// 2. Define your site's full URL for creating absolute links for social media
-const SITE_URL = "https://new-leaf-academy.co.uk"; // Replace with your actual domain
-
-// 3. Define the props for page-specific titles, descriptions, and images
 interface Props {
-	title?: string;
-	description?: string;
-	image?: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
 }
 
-// 4. Set default values, pointing to a dedicated social preview image
+const siteUrl = Astro.site ?? new URL('https://new-leaf-academy.co.uk');
+
+const compiledDefaultOg = await getImage({
+  src: defaultOgSource,
+  width: 1200,
+  format: 'jpg',
+  quality: 82,
+});
+
+const compiledHeadshot = await getImage({
+  src: danHeadshotSource,
+  width: 400,
+  format: 'jpg',
+  quality: 85,
+});
+
 const {
-	title = SITE_TITLE,
-	description = SITE_DESCRIPTION,
-	image = '/social-preview.png', // This should be a 1200x630px image in your /public folder
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  image,
+  imageAlt = 'New Leaf Academy — 1-to-1 Online Maths & Science Tutoring with Dan Thomas',
+  type = 'website',
+  noindex = false,
+  schema,
 } = Astro.props;
 
-// 5. Create the full, absolute URLs required by social media platforms
-const canonicalURL = new URL(Astro.url.pathname, SITE_URL);
-const imageUrl = new URL(image, SITE_URL).href;
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const resolvedImage = image ?? compiledDefaultOg.src;
+const imageUrl = new URL(resolvedImage, siteUrl).href;
+const ogWidth = !image ? compiledDefaultOg.attributes.width : undefined;
+const ogHeight = !image ? compiledDefaultOg.attributes.height : undefined;
+const headshotUrl = new URL(compiledHeadshot.src, siteUrl).href;
+
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl.origin}/#website`,
+      url: siteUrl.origin,
+      name: SITE_BRAND,
+      inLanguage: 'en-GB',
+      publisher: { '@id': `${siteUrl.origin}/#organization` },
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${siteUrl.origin}/#organization`,
+      name: SITE_BRAND,
+      url: siteUrl.origin,
+      logo: `${siteUrl.origin}/logo.svg`,
+      image: imageUrl,
+      description: SITE_DESCRIPTION,
+      email: 'info@new-leaf-academy.co.uk',
+      telephone: '+447599511507',
+      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      sameAs: ['https://www.facebook.com/newleafacademyuk'],
+      founder: { '@id': `${siteUrl.origin}/dan-thomas/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl.origin}/dan-thomas/#person`,
+      name: 'Dan Thomas',
+      jobTitle: 'Founder & Online Maths and Science Tutor',
+      url: `${siteUrl.origin}/dan-thomas/`,
+      image: headshotUrl,
+      worksFor: { '@id': `${siteUrl.origin}/#organization` },
+      award: 'Certificate for Exceptional Teaching — Thai Ministry of Education (2023)',
+      knowsAbout: [
+        'GCSE Mathematics',
+        'A-Level Mathematics',
+        'Further Mathematics',
+        'GCSE Triple and Combined Science',
+        'A-Level Physics',
+        'A-Level Chemistry',
+        '11+ and 13+ Entrance Exams',
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${siteUrl.origin}/#service`,
+      name: '1-to-1 Online Maths and Science Tutoring',
+      serviceType: 'Online Academic Tutoring',
+      provider: { '@id': `${siteUrl.origin}/#organization` },
+      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceLocation: { '@type': 'VirtualLocation', url: siteUrl.origin },
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Online Tutoring Programmes',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '11+ & 13+ Entrance Exam Maths & Non-Verbal Reasoning Tutoring' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'GCSE Maths, Further Maths & Triple/Combined Science Tutoring' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'A-Level & IB Maths, Further Maths, Physics & Chemistry Tutoring' } },
+        ],
+      },
+    },
+  ],
+};
 ---
 
-<!-- Basic Meta Tags -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 
-<!-- Favicons and Icons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#4957d6" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#162293" />
 
-<!-- SEO and Performance -->
-<link rel="canonical" href={canonicalURL} />
+<link rel="canonical" href={canonicalURL.href} />
 
-<!-- Open Graph / Facebook & Messaging App Previews -->
+<link
+  rel="preload"
+  href="/fonts/atkinson-regular.woff"
+  as="font"
+  type="font/woff"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/libre-baskerville-v17-latin-regular.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/libre-baskerville-v17-latin-700.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+<!-- Open Graph -->
+<meta property="og:locale" content="en_GB" />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_BRAND} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalURL} />
+<meta property="og:url" content={canonicalURL.href} />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:image:alt" content={imageAlt} />
+{ogWidth && <meta property="og:image:width" content={String(ogWidth)} />}
+{ogHeight && <meta property="og:image:height" content={String(ogHeight)} />}
 
-<!-- Twitter Card Preview -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={imageUrl} />
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-<link
-  rel="preload"
-  href="/fonts/libre-baskerville-v14-latin-regular.woff2"
-  as="font"
-  type="font/woff2"
-  crossorigin
-/>
-<link
-  rel="preload"
-  href="/fonts/libre-baskerville-v14-latin-700.woff2"
-  as="font"
-  type="font/woff2"
-  crossorigin
-/>
+<script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

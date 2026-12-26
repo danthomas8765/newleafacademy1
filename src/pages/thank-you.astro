@@ -4,26 +4,57 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 	<head>
-		<BaseHead title="Thank You! | New Leaf Academy" description="Your message has been sent." />
+		<BaseHead
+			title="Thank You | New Leaf Academy"
+			description="Your enquiry has been sent to Dan at New Leaf Academy."
+			noindex={true}
+		/>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Thank You!</h1>
-			<p>Your message has been successfully sent. We'll get back to you shortly.</p>
-			<a href="/" class="home-link">← Back to Home</a>
+			<div class="thank-you-card">
+				<h1>Thank You!</h1>
+				<p>Your message has been sent. I'll review your details and get back to you shortly.</p>
+				<a href="/" class="home-link">← Back to Home</a>
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
 
 <style>
+	main {
+		max-width: 640px;
+		margin: 3em auto;
+		padding: 0 1em;
+	}
+	.thank-you-card {
+		background: white;
+		color: var(--accent);
+		padding: 2.5em 2em;
+		border-radius: 12px;
+		box-shadow: var(--card-shadow);
+		text-align: center;
+	}
+	.thank-you-card h1 {
+		margin-top: 0;
+	}
 	.home-link {
 		display: inline-block;
-		margin-top: 1.5em;
-		text-decoration: none;
+		margin-top: 1.25em;
+		padding: 0.8em 1.6em;
+		background-color: var(--accent-pop);
+		color: white;
+		border-radius: 8px;
 		font-weight: bold;
+		text-decoration: none;
+	}
+	.home-link:hover {
+		color: white;
+		opacity: 0.92;
 	}
 </style>

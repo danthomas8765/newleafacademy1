@@ -1,0 +1,32 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<BaseHead
+			title="Tutoring Blog & Articles | New Leaf Academy"
+			description="Articles, teaching updates, and exam revision insights from Dan Thomas at New Leaf Academy."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main style="max-width: 800px; margin: 2em auto; padding: 0 1em;">
+			<h1 style="color: var(--accent-light); text-align: center; font-size: clamp(1.8em, 5vw, 2.5em);">Articles &amp; Updates</h1>
+			<p style="color: var(--accent-light); text-align: center; margin-bottom: 2.5em;">
+				Insights on learning, confidence-building, and milestones from New Leaf Academy.
+			</p>
+			<article style="background: white; color: var(--accent); padding: 2em; border-radius: 12px; box-shadow: var(--card-shadow);">
+				<h2 style="margin-top: 0; font-size: 1.6em;">
+					<a href="/blog/dan-teaching-award/">Receiving a Teaching Excellence Award from the Thai Ministry of Education</a>
+				</h2>
+				<p>How two years of classroom teaching in Chiang Mai shaped my approach to clarity, student confidence, and 1-to-1 Maths and Science tuition.</p>
+				<a href="/blog/dan-teaching-award/" style="color: var(--accent-pop); font-weight: bold;">Read Article →</a>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -12,8 +12,10 @@ import howItWorks3 from '../assets/howitworks2.jpg';
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title="How It Works | New Leaf Academy" description="Our simple, supportive process for starting your tutoring journey with New Leaf Academy." />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<BaseHead
+			title="How It Works | Online Tutoring Process | New Leaf Academy"
+			description="See how 1-to-1 online Maths and Science tutoring works with Dan Thomas—from a free discovery chat and 30-minute taster session to tailored weekly lessons."
+		/>
 	</head>
 	<body>
 		<Header />
@@ -44,15 +46,16 @@ import howItWorks3 from '../assets/howitworks2.jpg';
 					<div class="image-column">
             {/* === Image 1: Load Eagerly === */}
 						<Image
-              src={howItWorks1}
-              alt="A student engaged in an online tutoring session"
-              class="process-image"
-              format="webp"      {/* Add */}
-              quality={70}        {/* Add */}
-              loading="eager"     {/* Add */}
-              sizes="(min-width: 1024px) 600px, 0px" {/* Add */}
-			  decoding="async"
-            />
+							src={howItWorks1}
+							alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
 					</div>
 				</div>
 
@@ -61,14 +64,15 @@ import howItWorks3 from '../assets/howitworks2.jpg';
             {/* === Image 2: Load Eagerly === */}
 						<Image
               src={howItWorks2}
-              alt="A tutor explaining a concept on a whiteboard"
-              class="process-image"
-              format="webp"      {/* Add */}
-              quality={70}        {/* Add */}
-              loading="eager"          {/* Add */}
-              sizes="(min-width: 1024px) 600px, 0px" {/* Add */}
-			  decoding="async"
-            />
+              alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
 					</div>
 					<div class="steps-column">
 						<div class="step">
@@ -109,14 +113,15 @@ import howItWorks3 from '../assets/howitworks2.jpg';
             {/* === Image 3: Load Lazily === */}
 						<Image
               src={howItWorks3}
-              alt="A student and tutor celebrating a success"
-              class="process-image"
-              format="webp"      {/* Add */}
-              quality={70}        {/* Add */}
-              loading="lazy"      {/* Add */}
-              sizes="(min-width: 1024px) 600px, 0px" {/* Add */}
-			  decoding="async"
-            />
+              alt="Parent contacting Dan to arrange an initial tutoring chat"
+							class="process-image"
+							widths={[560, 840]}
+							sizes="(min-width: 1024px) 560px, 100vw"
+							format="webp"
+							quality={75}
+							loading="lazy"
+							decoding="async"
+							/>
 					</div>
 				</div>
 			</div>
