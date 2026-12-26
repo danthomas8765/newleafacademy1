@@ -4,64 +4,74 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import TestimonialCarousel from '../components/TestimonialCarousel.astro';
-
 import { Image } from 'astro:assets';
-// Assuming your banner image is in the 'src/assets/' directory
 import bannerImage from '../assets/webpic.png';
-// Your logo image
-import logoImage from '../assets/logo.svg';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
-		
+
 		<div class="hero">
-			<div class="hero-background" style={`background-image: url(${bannerImage.src})`}></div>
+			<Image
+				src={bannerImage}
+				alt=""
+				aria-hidden="true"
+				class="hero-background"
+				widths={[640, 1024, 1536]}
+				sizes="100vw"
+				format="webp"
+				quality={75}
+				loading="eager"
+				fetchpriority="high"
+				decoding="sync"
+			/>
 
 			<div class="hero-content">
 				<div class="tagline-wrapper">
-					<Image
-						src={logoImage}
+					<img
+						src="/logo.svg"
 						alt="New Leaf Academy Logo"
 						class="hero-logo"
-						loading="eager"
-						format="webp"
+						width="160"
+						height="160"
+						decoding="sync"
 					/>
-					<h1 class="tagline">
-						Grow with Confidence
-					</h1>
+					<div class="hero-headings">
+						<p class="tagline">Grow with Confidence</p>
+						<h1 class="seo-h1">1-to-1 Online Maths &amp; Science Tutoring for KS3, GCSE &amp; A-Level</h1>
+					</div>
 				</div>
 				<p class="sub-tagline">
-					Unlock potential with focused online tutoring. 🎓 Personalized, confidence-building tuition in Maths, Science, & more, from KS3 to A-level.
+					Personalised, confidence-building online tuition directly with founder <a href="/dan-thomas/">Dan Thomas</a>—covering <a href="/subjects/">Maths, Further Maths, Physics &amp; Science</a> across all major UK exam boards.
 				</p>
 				<a href="/consultations/" class="cta-button">
-					Book your free consultation and taster session now!
+					Book Your Free Consultation &amp; Taster Session
 				</a>
 			</div>
 		</div>
 
 		<main class="content-area">
 			<section class="our-promise">
-				<h2>Our Promise to You</h2>
+				<h2>My Promise to Your Family</h2>
 				<p>
-					We promise to focus on the root of the challenge, not just the symptoms. We know the real barrier to learning is often self-doubt. Our commitment is to rebuild your child’s confidence by championing their small victories and nurturing their curiosity. Whether you need exam intervention or long-term support, we will guide them to that breakthrough moment where the fear of failure is replaced by the courage to try, allowing them to finally see how capable they've always been.
+					I focus on the root of the challenge, not just the symptoms. Often the real barrier to progress in Maths and Science isn't ability—it's self-doubt. Every session is designed to rebuild your child's confidence by breaking complex ideas into clear, intuitive steps and championing steady progress. Whether you need targeted GCSE or A-Level exam intervention or patient long-term support, we work together until fear of getting it wrong is replaced by the confidence to try.
 				</p>
 			</section>
-			
+
 			<div class="scroll-prompt" id="scroll-prompt">
-				<p>Scroll down to see <br> what our students <br> say about us</p>
+				<p>Scroll down to see<br />what students &amp; parents<br />say about lessons</p>
 				<svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M12 5v14m-7-7l7 7 7-7" />
-	</svg>
+					<path d="M12 5v14m-7-7l7 7 7-7" />
+				</svg>
 			</div>
 		</main>
 
-		<h2 class="testimonial-heading">What our students and parents have to say</h2>
+		<h2 class="testimonial-heading">What Students and Parents Say</h2>
 		<TestimonialCarousel />
 
 		<Footer />
@@ -69,29 +79,28 @@ import logoImage from '../assets/logo.svg';
 </html>
 
 <style>
-	/* --- Hero Section Styles --- */
 	.hero {
 		position: relative;
-		height: calc(100vh - var(--header-height, 4.5rem));
+		min-height: calc(100svh - 7rem);
 		width: 100%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		text-align: center;
 		color: var(--accent);
-		padding-top: var(--header-height, 4rem);
+		padding: 2.5rem 1rem;
 		box-sizing: border-box;
 		overflow: hidden;
 	}
 
 	.hero-background {
 		position: absolute;
-		top: 0;
-		left: 0;
+		inset: 0;
 		width: 100%;
 		height: 100%;
-		background-size: cover;
-		background-position: center;
+		object-fit: cover;
+		object-position: center;
+		border-radius: 0;
 		mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 		-webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 		z-index: 1;
@@ -99,12 +108,12 @@ import logoImage from '../assets/logo.svg';
 
 	.hero-content {
 		position: relative;
-		background-color: rgba(255, 255, 255, 0.82);
-		padding: 2.5em 3em;
+		background-color: rgba(255, 255, 255, 0.88);
+		padding: 2.5em 2.5em;
 		border-radius: 12px;
 		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-		max-width: 90%;
-		width: 700px;
+		max-width: 92%;
+		width: 720px;
 		z-index: 2;
 	}
 
@@ -113,31 +122,50 @@ import logoImage from '../assets/logo.svg';
 		align-items: center;
 		justify-content: center;
 		gap: 1.5em;
-		margin-bottom: 1em;
+		margin-bottom: 1.25em;
 	}
 
 	.hero-logo {
-		width: 160px;
-		height: auto;
+		width: 140px;
+		height: 140px;
 		flex-shrink: 0;
 	}
 
-	.tagline {
-		font-size: clamp(2em, 6vw, 3.2em);
-		line-height: 1.1;
-		margin: 0;
-		font-weight: 700;
+	.hero-headings {
 		text-align: left;
 	}
-	
+
+	.tagline {
+		font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+		font-size: clamp(2em, 5vw, 3em);
+		line-height: 1.1;
+		margin: 0 0 0.35em;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	.seo-h1 {
+		font-family: "Atkinson", "Atkinson Fallback", sans-serif;
+		font-size: clamp(1rem, 2vw, 1.2rem);
+		font-weight: 700;
+		line-height: 1.35;
+		color: var(--accent-dark);
+		margin: 0;
+	}
+
 	.sub-tagline {
-		font-size: clamp(1.1em, 2.5vw, 1.3em);
+		font-size: clamp(1.05em, 2.2vw, 1.2em);
 		margin: 0 auto 1.5em;
+	}
+
+	.sub-tagline a {
+		font-weight: 700;
+		text-decoration: underline;
 	}
 
 	.cta-button {
 		display: inline-block;
-		margin-top: 1em;
+		margin-top: 0.5em;
 		padding: 1em 2em;
 		background-color: var(--accent-pop);
 		color: white;
@@ -149,13 +177,13 @@ import logoImage from '../assets/logo.svg';
 	}
 
 	.cta-button:hover {
-		transform: translateY(-5px);
+		color: white;
+		transform: translateY(-4px);
 		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 	}
 
-	/* --- Main Content Styles --- */
 	.content-area {
-		padding: 4em 1em;
+		padding: 3em 1em 1em;
 		max-width: 1200px;
 		margin: 0 auto;
 		text-align: center;
@@ -163,36 +191,33 @@ import logoImage from '../assets/logo.svg';
 	}
 
 	.our-promise {
-		max-width: 700px;
-		margin: 4em auto;
+		max-width: 720px;
+		margin: 2em auto;
 		padding: 2em;
-		background-color: #f9f9f9;
+		background-color: var(--card-bg-color);
 		border-radius: 12px;
-		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		box-shadow: var(--card-shadow);
 	}
 
 	.our-promise h2 {
 		font-size: clamp(1.5em, 4vw, 1.8em);
 		margin-top: 0;
 		color: var(--accent);
-		text-align: center;
 	}
 
 	.our-promise p {
 		font-size: clamp(1em, 2vw, 1.1em);
 		margin-bottom: 0;
-		text-align: center;
 		color: var(--accent);
 	}
-	
+
 	.testimonial-heading {
 		text-align: center;
 		color: var(--accent-light);
 		font-size: clamp(1.5em, 4vw, 1.8em);
-		margin: 3em 1em 1em;
+		margin: 2em 1em 1em;
 	}
 
-	/* --- Scroll Prompt Styles --- */
 	.scroll-prompt {
 		position: fixed;
 		bottom: 2em;
@@ -201,82 +226,54 @@ import logoImage from '../assets/logo.svg';
 		flex-direction: column;
 		align-items: center;
 		color: var(--accent);
-		font-family: 'Libre Baskerville', serif;
-		font-size: clamp(0.9em, 2vw, 1.1em);
+		font-family: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+		font-size: clamp(0.9em, 2vw, 1.05em);
 		font-weight: bold;
 		text-align: center;
 		transition: opacity 0.5s ease-in-out;
-		background-color: rgba(255, 255, 255, 0.82);
+		background-color: rgba(255, 255, 255, 0.88);
 		border-radius: 20px;
-		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 		padding: 1em;
 		z-index: 10;
 	}
 
 	.scroll-arrow {
-		width: 40px;
-		height: 40px;
-		margin-top: 5em;
+		width: 36px;
+		height: 36px;
 		animation: bounce 5s infinite;
 		color: var(--accent);
 		display: block;
-		margin: -0.5em auto 0;
+		margin: -0.25em auto 0;
 	}
 
 	@keyframes bounce {
-		0%, 20%, 50%, 80%, 100% {
-			transform: translateY(0);
-		}
-		40% {
-			transform: translateY(-20px);
-		}
-		60% {
-			transform: translateY(-10px);
-		}
+		0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+		40% { transform: translateY(-14px); }
+		60% { transform: translateY(-7px); }
 	}
 
-	/* --- Responsive adjustments --- */
 	@media (max-width: 1024px) {
-		.scroll-prompt {
-			display: none;
-		}
+		.scroll-prompt { display: none; }
+		.hero-background { object-position: 72% center; }
 	}
-	
+
 	@media (max-width: 600px) {
-		.tagline-wrapper {
-			flex-direction: column;
-			gap: 1em;
-		}
-		.tagline {
-			text-align: center;
-		}
-	}
-
-	@media (max-width: 1024px) {
-		.hero-background {
-			background-position: 72% center;
-		}
+		.tagline-wrapper { flex-direction: column; gap: 1em; }
+		.hero-headings { text-align: center; }
 	}
 </style>
 
 <script>
-	document.addEventListener('DOMContentLoaded', () => {
-		const scrollPrompt = document.getElementById('scroll-prompt');
-
-		if (scrollPrompt) {
-			let hasScrolled = false;
-			
-			const handleScroll = () => {
-				if (window.scrollY > 600 && !hasScrolled) {
-					scrollPrompt.style.opacity = '0';
-					setTimeout(() => {
-						scrollPrompt.remove();
-					}, 1000);
-					hasScrolled = true;
-				}
-			};
-
-			window.addEventListener('scroll', handleScroll);
-		}
-	});
+	const scrollPrompt = document.getElementById('scroll-prompt');
+	if (scrollPrompt) {
+		const handleScroll = () => {
+			if (window.scrollY > 500) {
+				scrollPrompt.style.opacity = '0';
+				window.removeEventListener('scroll', handleScroll);
+				setTimeout(() => scrollPrompt.remove(), 600);
+			}
+		};
+		window.addEventListener('scroll', handleScroll, { passive: true });
+	}
 </script>

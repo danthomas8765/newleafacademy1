@@ -13,15 +13,17 @@ import alevelImage from '../assets/alevel.jpg';
 
 <html lang="en">
 <head>
-<BaseHead title="Subjects & Pricing | New Leaf Academy" description="Explore the subjects, levels, and transparent pricing offered at New Leaf Academy, from 11+ and GCSE to A-Level." />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<BaseHead
+		title="Subjects & Exam Levels (11+, GCSE & A-Level) | New Leaf Academy"
+		description="1-to-1 online tutoring in Maths, Further Maths, Physics, Chemistry, and Combined/Triple Science across AQA, Edexcel, OCR, CCEA, WJEC & IB."
+	/>
 </head>
 <body>
 <Header />
 <main>
 <h1>Subjects</h1>
 <p class="intro-text">
-We cover a range of subjects at different levels for all major exam boards. If you don't see your subject or exam board offered here please feel free to ask as our services are constantly evolving.
+I teach Mathematics and Sciences across all major UK exam boards. If you don't see your subject or exam board offered here please feel free to ask and I'll let you know how I can help.
 </p>
 
 		<div class="subjects-container">
@@ -29,13 +31,16 @@ We cover a range of subjects at different levels for all major exam boards. If y
 				<div class="card-image-wrapper">
 					<Image
 						src={entranceExamImage}
-						alt="Entrance Exams Preparation"
-						widths={[400, 800]}
-						sizes="(max-width: 1200px) 100vw, 400px"
-						quality={85}
+						alt="11+ and 13+ Maths and Non-Verbal Reasoning exam preparation"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
 						format="webp"
+						loading="eager"
+						fetchpriority="high"
+						decoding="sync"
 					/>
-				</div>
+				</div>	
 				<div class="card-content">
 					<h2>Entrance Exams (11+ & 13+)</h2>
 					<p>Comprehensive preparation for selective school admissions, building core skills and exam technique.</p>
@@ -50,11 +55,12 @@ We cover a range of subjects at different levels for all major exam boards. If y
 				<div class="card-image-wrapper">
 					<Image
 						src={gcseImage}
-						alt="GCSE Subjects"
-						widths={[400, 800]}
-						sizes="(max-width: 1200px) 100vw, 400px"
-						quality={85}
+						alt="GCSE Maths and Triple/Combined Science tutoring"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
 						format="webp"
+						loading="eager"
 					/>
 				</div>
 				<div class="card-content">
@@ -73,16 +79,17 @@ We cover a range of subjects at different levels for all major exam boards. If y
 				<div class="card-image-wrapper">
 					<Image
 						src={alevelImage}
-						alt="A-Level Subjects"
-						widths={[400, 800]}
-						sizes="(max-width: 1200px) 100vw, 400px"
-						quality={85}
+						alt="A-Level Maths, Further Maths, Physics and Chemistry tutoring"
+						widths={[400, 640]}
+						sizes="(max-width: 1199px) 92vw, 420px"
+						quality={78}
 						format="webp"
+						loading="eager"
 					/>
 				</div>
 				<div class="card-content">
 					<h2>A-Level</h2>
-					<p>In-depth, specialist tutoring for <strong>AQA, Edexcel, OCR, CCEA & WJEC</strong> A-Level students aiming to achieve top grades for university and beyond. We also offer IB support.</p>
+					<p>In-depth, specialist tutoring for <strong>AQA, Edexcel, OCR, CCEA & WJEC</strong> A-Level students aiming to achieve top grades for university and beyond. IB Mathematics and Physics support is also available.</p>
 					<ul class="subject-list">
 						<li>Mathematics</li>
 						<li>Further Mathematics</li>
@@ -94,8 +101,8 @@ We cover a range of subjects at different levels for all major exam boards. If y
 		</div>
 		<div class="cta-section">
 				<h2>Ready to Start?</h2>
-				<p>Personalized one-to-one support is ready to help your child build confidence. Book a free consultation to get started!</p>
-				<a href="/consultations" class="cta-button">
+				<p>Personalised one-to-one support is ready to help your child build confidence. Book a free consultation to get started!</p>
+				<a href="/consultations/" class="cta-button">
 					Book Your Free Consultation and Taster Session
 				</a>
 			</div>
